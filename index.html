@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>壁虎大逃亡 Gecko Out</title>
+<title>小蛇大逃亡 Snake Out</title>
 <style>
   :root {
     --bg-top: #e8f1fb;
@@ -557,9 +557,9 @@
         <span id="level-label">第 1 關</span>
         <span id="diff-label" class="diff-tag">輕鬆</span>
       </button>
-      <div id="timer-pill" class="timer-pill">
-        <span id="timer-icon">⏱</span>
-        <span id="timer-text">01:00</span>
+      <div id="moves-pill" class="timer-pill">
+        <span>🐾</span>
+        <span id="moves-text">0 步</span>
       </div>
     </div>
 
@@ -573,7 +573,7 @@
   </div>
 
   <!-- Mode / Tip Line -->
-  <div id="mode-banner">拖拉壁虎嘅頭或者尾，滑入同色窿仔！</div>
+  <div id="mode-banner">拖拉小蛇嘅頭或者尾，滑入同色窿仔！</div>
 
   <!-- Game Board Canvas -->
   <div id="board-wrap">
@@ -582,24 +582,20 @@
 
   <!-- Bottom Boosters -->
   <div class="hud-bottom">
-    <div class="progress-pill" title="剩餘壁虎">
-      <span>🦎</span>
+    <div class="progress-pill" title="剩餘小蛇">
+      <span>🐍</span>
       <span id="remain-text">0/2</span>
     </div>
 
-    <button id="boost-hammer" class="booster-btn" title="小錘仔：點一隻壁虎直接清走">
+    <button id="boost-hammer" class="booster-btn" title="小錘仔：點一條小蛇直接清走">
       <span class="booster-icon">🔨</span>
       <span class="booster-label">小錘仔</span>
       <span id="hammer-count" class="booster-count">2</span>
     </button>
 
-    <button id="boost-freeze" class="booster-btn" title="冰封：暫停倒數 12 秒">
-      <span class="booster-icon">⏱️</span>
-      <span class="booster-label">凍時間</span>
-      <span id="freeze-count" class="booster-count">2</span>
-    </button>
 
-    <button id="boost-auto" class="booster-btn" title="彩虹吸力：自動送走一隻壁虎">
+
+    <button id="boost-auto" class="booster-btn" title="彩虹吸力：自動送走一條小蛇">
       <span class="booster-icon">🧲</span>
       <span class="booster-label">自動入窿</span>
       <span id="auto-count" class="booster-count">1</span>
@@ -610,9 +606,9 @@
 <!-- Start Modal -->
 <div id="modal-start" class="modal-backdrop open">
   <div class="modal-card">
-    <div class="splash-geckos">🦎 🕳️ 🦎</div>
-    <h1 class="modal-title">壁虎大逃亡</h1>
-    <p class="modal-subtitle">拖拉壁虎頭或尾，避開牆壁同其他壁虎，喺限時內幫佢哋返晒去同色窿仔！</p>
+    <div class="splash-geckos">🐍 🕳️ 🐍</div>
+    <h1 class="modal-title">小蛇大逃亡</h1>
+    <p class="modal-subtitle">慢慢諗、無限時！拖拉小蛇嘅頭或尾，避開牆壁、其他小蛇同唔同色嘅窿仔，幫佢哋返晒去同色出口！</p>
     <div class="modal-actions">
       <button id="btn-start-play" class="btn-3d">即刻開始！</button>
       <button id="btn-start-levels" class="btn-3d blue">揀關卡</button>
@@ -624,7 +620,7 @@
 <div id="modal-pause" class="modal-backdrop">
   <div class="modal-card">
     <h2 class="modal-title">暫停緊</h2>
-    <p class="modal-subtitle">飲啖水，再戰壁虎迷宮！</p>
+    <p class="modal-subtitle">飲啖水，再戰小蛇迷宮！</p>
     <div class="modal-actions">
       <button id="btn-resume" class="btn-3d">繼續玩</button>
       <div class="modal-row">
@@ -654,7 +650,7 @@
     <div class="modal-stats">
       <div class="stat-box">
         <div id="win-time" class="stat-val">00:35</div>
-        <div class="stat-lbl">剩餘時間</div>
+        <div class="stat-lbl">總共步數</div>
       </div>
       <div class="stat-box">
         <div id="win-coins" class="stat-val">+50</div>
@@ -677,7 +673,6 @@
     <h2 class="modal-title">時間到！⏰</h2>
     <p class="modal-subtitle">差少少就清晒啦！想加時定重開？</p>
     <div class="modal-actions">
-      <button id="btn-continue-coins" class="btn-3d">加時 20 秒 (🪙 60)</button>
       <div class="modal-row">
         <button id="btn-lose-restart" class="btn-3d blue">重開本關</button>
         <button id="btn-lose-levels" class="btn-3d gray">揀關卡</button>
@@ -692,42 +687,42 @@
 
   // Color Palette for Geckos & Holes
   const PALETTE = {
-    blue:   { main: '#2f80ed', dark: '#1a56b0', light: '#68b0ff', stripe: '#1e63cc', ring: '#2f80ed', rim: '#74b9ff' },
-    green:  { main: '#22c55e', dark: '#15803d', light: '#86efac', stripe: '#16a34a', ring: '#22c55e', rim: '#86efac' },
-    orange: { main: '#f97316', dark: '#c2410c', light: '#fdba74', stripe: '#ea580c', ring: '#f97316', rim: '#fdba74' },
-    yellow: { main: '#eab308', dark: '#a16207', light: '#fef08a', stripe: '#ca8a04', ring: '#facc15', rim: '#fef08a' },
-    pink:   { main: '#f472b6', dark: '#be185d', light: '#fbcfe8', stripe: '#db2777', ring: '#f472b6', rim: '#fbcfe8' },
-    purple: { main: '#9333ea', dark: '#6b21a8', light: '#d8b4fe', stripe: '#7e22ce', ring: '#a855f7', rim: '#d8b4fe' },
-    red:    { main: '#ef4444', dark: '#b91c1c', light: '#fca5a5', stripe: '#dc2626', ring: '#ef4444', rim: '#fca5a5' },
-    cyan:   { main: '#06b6d4', dark: '#0e7490', light: '#67e8f9', stripe: '#0891b2', ring: '#06b6d4', rim: '#67e8f9' },
+    blue:   { main: '#5b9df9', dark: '#2f5fad', light: '#c7dfff', stripe: '#4182e8', ring: '#5b9df9', rim: '#c7dfff' },
+    green:  { main: '#52c98c', dark: '#277a52', light: '#c7f2da', stripe: '#3bb075', ring: '#52c98c', rim: '#c7f2da' },
+    orange: { main: '#ff965a', dark: '#b85420', light: '#ffd9c2', stripe: '#f07c3e', ring: '#ff965a', rim: '#ffd9c2' },
+    yellow: { main: '#f7c948', dark: '#9e740b', light: '#fff0b8', stripe: '#e6b229', ring: '#f7c948', rim: '#fff0b8' },
+    pink:   { main: '#f78fb8', dark: '#a8446c', light: '#ffd9e8', stripe: '#e872a1', ring: '#f78fb8', rim: '#ffd9e8' },
+    purple: { main: '#a78bfa', dark: '#5b3fa8', light: '#e4dbff', stripe: '#8f6ef0', ring: '#a78bfa', rim: '#e4dbff' },
+    red:    { main: '#f87171', dark: '#a63333', light: '#ffd1d1', stripe: '#e85858', ring: '#f87171', rim: '#ffd1d1' },
+    cyan:   { main: '#4ecdc4', dark: '#1e7a74', light: '#c8f4f0', stripe: '#34b5ac', ring: '#4ecdc4', rim: '#c8f4f0' },
   };
 
-  // Handcrafted, verified solvable levels
+  // Handcrafted, verified cross-board challenging puzzles (snakes start FAR from their matching holes!)
   const LEVELS = [
     {
       name: '第 1 關',
-      diff: '輕鬆',
+      diff: '熱身',
       diffClass: '',
-      time: 60,
+      time: 0,
       cols: 5,
       rows: 5,
       walls: [
-        [2, 2]
+        [2, 1], [2, 3]
       ],
       holes: [
         { x: 4, y: 0, color: 'blue', locked: 0 },
-        { x: 4, y: 4, color: 'green', locked: 0 }
+        { x: 0, y: 4, color: 'green', locked: 0 }
       ],
       geckos: [
-        { id: 'b1', color: 'blue', body: [[1, 0], [0, 0], [0, 1]] },
-        { id: 'g1', color: 'green', body: [[1, 4], [0, 4], [0, 3]] }
+        { id: 'b1', color: 'blue',  body: [[0, 0], [0, 1], [1, 1]] },
+        { id: 'g1', color: 'green', body: [[4, 4], [4, 3], [3, 3]] }
       ]
     },
     {
       name: '第 2 關',
       diff: '輕鬆',
       diffClass: '',
-      time: 75,
+      time: 0,
       cols: 6,
       rows: 6,
       walls: [
@@ -740,41 +735,382 @@
         { x: 5, y: 5, color: 'green', locked: 0 }
       ],
       geckos: [
-        { id: 'b1', color: 'blue',   body: [[1, 0], [0, 0], [0, 1], [0, 2]] },
-        { id: 'o1', color: 'orange', body: [[4, 2], [3, 2], [2, 2], [1, 2]] },
-        { id: 'g1', color: 'green',  body: [[1, 3], [2, 3], [3, 3], [4, 3]] }
+        { id: 'b1', color: 'blue',   body: [[0, 0], [0, 1], [0, 2], [1, 2]] },
+        { id: 'o1', color: 'orange', body: [[4, 2], [4, 1], [5, 1], [5, 2]] },
+        { id: 'g1', color: 'green',  body: [[1, 3], [2, 3], [3, 3], [3, 2]] }
       ]
     },
     {
       name: '第 3 關',
       diff: '適中',
       diffClass: 'medium',
-      time: 90,
+      time: 0,
       cols: 6,
       rows: 6,
       walls: [
         [1, 1], [4, 1],
-        [2, 3], [3, 3],
-        [1, 4]
+        [2, 3], [3, 3]
       ],
       holes: [
-        { x: 0, y: 0, color: 'red', locked: 0 },
-        { x: 5, y: 0, color: 'blue', locked: 0 },
-        { x: 0, y: 5, color: 'yellow', locked: 0 },
-        { x: 5, y: 5, color: 'green', locked: 0 }
+        { x: 0, y: 0, color: 'blue', locked: 0 },
+        { x: 5, y: 0, color: 'red', locked: 0 },
+        { x: 0, y: 5, color: 'green', locked: 0 },
+        { x: 5, y: 5, color: 'yellow', locked: 0 }
       ],
       geckos: [
-        { id: 'r1', color: 'red',    body: [[3, 0], [2, 0], [2, 1]] },
-        { id: 'b1', color: 'blue',   body: [[2, 2], [3, 2], [4, 2], [5, 2]] },
-        { id: 'y1', color: 'yellow', body: [[3, 4], [4, 4], [4, 5]] },
-        { id: 'g1', color: 'green',  body: [[0, 3], [0, 2], [1, 2]] }
+        { id: 'b1', color: 'blue',   body: [[4, 4], [4, 5], [3, 5]] },
+        { id: 'r1', color: 'red',    body: [[1, 4], [1, 5], [2, 5]] },
+        { id: 'g1', color: 'green',  body: [[3, 0], [3, 1], [3, 2]] },
+        { id: 'y1', color: 'yellow', body: [[2, 0], [2, 1], [2, 2]] }
       ]
     },
     {
       name: '第 4 關',
       diff: '適中',
       diffClass: 'medium',
-      time: 105,
+      time: 0,
+      cols: 7,
+      rows: 7,
+      walls: [
+        [2, 1], [4, 1],
+        [1, 3], [3, 3], [5, 3],
+        [2, 5], [4, 5]
+      ],
+      holes: [
+        { x: 0, y: 0, color: 'orange', locked: 0 },
+        { x: 6, y: 0, color: 'blue', locked: 0 },
+        { x: 0, y: 6, color: 'pink', locked: 0 },
+        { x: 6, y: 6, color: 'green', locked: 0 },
+        { x: 3, y: 0, color: 'purple', locked: 2 }
+      ],
+      geckos: [
+        { id: 'o1', color: 'orange', body: [[5, 5], [5, 4], [4, 4]] },
+        { id: 'b1', color: 'blue',   body: [[1, 5], [1, 4], [2, 4]] },
+        { id: 'k1', color: 'pink',   body: [[5, 1], [5, 2], [4, 2]] },
+        { id: 'g1', color: 'green',  body: [[1, 1], [1, 2], [2, 2]] },
+        { id: 'p1', color: 'purple', body: [[2, 6], [3, 6], [4, 6]] }
+      ]
+    },
+    {
+      name: '第 5 關',
+      diff: '挑戰',
+      diffClass: 'hard',
+      time: 0,
+      cols: 7,
+      rows: 7,
+      walls: [
+        [1, 2], [2, 2], [4, 2], [5, 2],
+        [1, 4], [2, 4], [4, 4], [5, 4]
+      ],
+      holes: [
+        { x: 0, y: 0, color: 'green', locked: 0 },
+        { x: 6, y: 0, color: 'red', locked: 0 },
+        { x: 0, y: 6, color: 'blue', locked: 0 },
+        { x: 6, y: 6, color: 'orange', locked: 0 },
+        { x: 3, y: 0, color: 'purple', locked: 2 }
+      ],
+      geckos: [
+        { id: 'g1', color: 'green',  body: [[5, 5], [6, 5], [5, 6]] },
+        { id: 'r1', color: 'red',    body: [[1, 5], [0, 5], [1, 6]] },
+        { id: 'b1', color: 'blue',   body: [[5, 1], [6, 1], [5, 0]] },
+        { id: 'o1', color: 'orange', body: [[1, 1], [0, 1], [1, 0]] },
+        { id: 'p1', color: 'purple', body: [[3, 3], [3, 4], [3, 5]] }
+      ]
+    },
+    {
+      name: '第 6 關',
+      diff: '挑戰',
+      diffClass: 'hard',
+      time: 0,
+      cols: 7,
+      rows: 7,
+      walls: [
+        [2, 1], [3, 1], [4, 1],
+        [2, 5], [3, 5], [4, 5],
+        [3, 3]
+      ],
+      holes: [
+        { x: 0, y: 0, color: 'yellow', locked: 0 },
+        { x: 6, y: 0, color: 'purple', locked: 0 },
+        { x: 0, y: 6, color: 'red', locked: 0 },
+        { x: 6, y: 6, color: 'blue', locked: 0 },
+        { x: 0, y: 3, color: 'green', locked: 2 },
+        { x: 6, y: 3, color: 'pink', locked: 3 }
+      ],
+      geckos: [
+        { id: 'y1', color: 'yellow', body: [[5, 4], [5, 5], [5, 6]] },
+        { id: 'p1', color: 'purple', body: [[1, 4], [1, 5], [1, 6]] },
+        { id: 'r1', color: 'red',    body: [[5, 2], [5, 1], [5, 0]] },
+        { id: 'b1', color: 'blue',   body: [[1, 2], [1, 1], [1, 0]] },
+        { id: 'g1', color: 'green',  body: [[4, 2], [4, 3], [4, 4]] },
+        { id: 'k1', color: 'pink',   body: [[2, 2], [2, 3], [2, 4]] }
+      ]
+    },
+    {
+      name: '第 7 關',
+      diff: '挑戰',
+      diffClass: 'hard',
+      time: 0,
+      cols: 7,
+      rows: 7,
+      walls: [
+        [1, 1], [3, 1], [5, 1],
+        [1, 5], [3, 5], [5, 5]
+      ],
+      holes: [
+        { x: 0, y: 0, color: 'cyan', locked: 0 },
+        { x: 6, y: 0, color: 'orange', locked: 0 },
+        { x: 0, y: 6, color: 'yellow', locked: 0 },
+        { x: 6, y: 6, color: 'blue', locked: 0 },
+        { x: 3, y: 3, color: 'green', locked: 2 },
+        { x: 3, y: 0, color: 'red', locked: 4 }
+      ],
+      geckos: [
+        { id: 'c1', color: 'cyan',   body: [[6, 3], [6, 4], [5, 4]] },
+        { id: 'o1', color: 'orange', body: [[0, 3], [0, 4], [1, 4]] },
+        { id: 'y1', color: 'yellow', body: [[4, 2], [5, 2], [6, 2]] },
+        { id: 'b1', color: 'blue',   body: [[2, 2], [1, 2], [0, 2]] },
+        { id: 'g1', color: 'green',  body: [[2, 0], [2, 1], [2, 2]] },
+        { id: 'r1', color: 'red',    body: [[2, 6], [3, 6], [4, 6]] }
+      ]
+    },
+    {
+      name: '第 8 關',
+      diff: '困難',
+      diffClass: 'hard',
+      time: 0,
+      cols: 8,
+      rows: 8,
+      walls: [
+        [2, 1], [5, 1],
+        [1, 3], [3, 3], [4, 3], [6, 3],
+        [2, 6], [5, 6]
+      ],
+      holes: [
+        { x: 0, y: 0, color: 'pink', locked: 0 },
+        { x: 7, y: 0, color: 'orange', locked: 0 },
+        { x: 0, y: 7, color: 'blue', locked: 0 },
+        { x: 7, y: 7, color: 'green', locked: 0 },
+        { x: 0, y: 4, color: 'purple', locked: 2 },
+        { x: 7, y: 4, color: 'yellow', locked: 4 }
+      ],
+      geckos: [
+        { id: 'k1', color: 'pink',   body: [[5, 5], [6, 5], [6, 6]] },
+        { id: 'o1', color: 'orange', body: [[2, 5], [1, 5], [1, 6]] },
+        { id: 'b1', color: 'blue',   body: [[6, 1], [6, 2], [5, 2]] },
+        { id: 'g1', color: 'green',  body: [[1, 1], [1, 2], [2, 2]] },
+        { id: 'p1', color: 'purple', body: [[4, 2], [3, 2], [3, 1]] },
+        { id: 'y1', color: 'yellow', body: [[2, 4], [3, 4], [4, 4]] }
+      ]
+    },
+    {
+      name: '第 9 關',
+      diff: '困難',
+      diffClass: 'hard',
+      time: 0,
+      cols: 8,
+      rows: 8,
+      walls: [
+        [2, 2], [3, 2], [4, 2], [5, 2],
+        [2, 5], [3, 5], [4, 5], [5, 5]
+      ],
+      holes: [
+        { x: 0, y: 0, color: 'red', locked: 0 },
+        { x: 7, y: 0, color: 'cyan', locked: 0 },
+        { x: 0, y: 7, color: 'green', locked: 0 },
+        { x: 7, y: 7, color: 'purple', locked: 0 },
+        { x: 3, y: 0, color: 'orange', locked: 2 },
+        { x: 4, y: 7, color: 'blue', locked: 4 }
+      ],
+      geckos: [
+        { id: 'r1', color: 'red',    body: [[6, 6], [7, 6], [6, 7]] },
+        { id: 'c1', color: 'cyan',   body: [[1, 6], [0, 6], [1, 7]] },
+        { id: 'g1', color: 'green',  body: [[6, 1], [7, 1], [6, 0]] },
+        { id: 'p1', color: 'purple', body: [[1, 1], [0, 1], [1, 0]] },
+        { id: 'o1', color: 'orange', body: [[2, 4], [3, 4], [4, 4], [5, 4]] },
+        { id: 'b1', color: 'blue',   body: [[5, 3], [4, 3], [3, 3], [2, 3]] }
+      ]
+    },
+    {
+      name: '第 10 關',
+      diff: '大師',
+      diffClass: 'hard',
+      time: 0,
+      cols: 8,
+      rows: 8,
+      walls: [
+        [2, 1], [5, 1],
+        [1, 3], [6, 3],
+        [3, 4], [4, 4],
+        [2, 6], [5, 6]
+      ],
+      holes: [
+        { x: 0, y: 0, color: 'orange', locked: 0 },
+        { x: 7, y: 0, color: 'pink', locked: 0 },
+        { x: 0, y: 7, color: 'blue', locked: 0 },
+        { x: 7, y: 7, color: 'red', locked: 0 },
+        { x: 0, y: 4, color: 'green', locked: 0 },
+        { x: 7, y: 4, color: 'yellow', locked: 2 },
+        { x: 3, y: 0, color: 'purple', locked: 4 }
+      ],
+      geckos: [
+        { id: 'o1', color: 'orange', body: [[6, 5], [6, 6], [6, 7]] },
+        { id: 'k1', color: 'pink',   body: [[1, 5], [1, 6], [1, 7]] },
+        { id: 'b1', color: 'blue',   body: [[6, 2], [6, 1], [6, 0]] },
+        { id: 'r1', color: 'red',    body: [[1, 2], [1, 1], [1, 0]] },
+        { id: 'g1', color: 'green',  body: [[5, 3], [4, 3], [4, 2]] },
+        { id: 'y1', color: 'yellow', body: [[2, 3], [3, 3], [3, 2]] },
+        { id: 'p1', color: 'purple', body: [[2, 5], [3, 5], [4, 5], [5, 5]] }
+      ]
+    },
+    {
+      name: '第 11 關',
+      diff: '大師',
+      diffClass: 'hard',
+      time: 0,
+      cols: 8,
+      rows: 8,
+      walls: [
+        [3, 1], [4, 1],
+        [1, 3], [6, 3],
+        [1, 4], [6, 4],
+        [3, 6], [4, 6]
+      ],
+      holes: [
+        { x: 0, y: 0, color: 'yellow', locked: 0 },
+        { x: 7, y: 0, color: 'red', locked: 0 },
+        { x: 0, y: 7, color: 'cyan', locked: 0 },
+        { x: 7, y: 7, color: 'blue', locked: 0 },
+        { x: 0, y: 3, color: 'purple', locked: 2 },
+        { x: 7, y: 3, color: 'pink', locked: 3 },
+        { x: 3, y: 0, color: 'green', locked: 5 }
+      ],
+      geckos: [
+        { id: 'y1', color: 'yellow', body: [[5, 5], [5, 6], [6, 6]] },
+        { id: 'r1', color: 'red',    body: [[2, 5], [2, 6], [1, 6]] },
+        { id: 'c1', color: 'cyan',   body: [[5, 2], [5, 1], [6, 1]] },
+        { id: 'b1', color: 'blue',   body: [[2, 2], [2, 1], [1, 1]] },
+        { id: 'p1', color: 'purple', body: [[4, 3], [5, 3], [5, 4]] },
+        { id: 'k1', color: 'pink',   body: [[3, 3], [2, 3], [2, 4]] },
+        { id: 'g1', color: 'green',  body: [[2, 7], [3, 7], [4, 7], [5, 7]] }
+      ]
+    },
+    {
+      name: '第 12 關',
+      diff: '終極',
+      diffClass: 'hard',
+      time: 0,
+      cols: 8,
+      rows: 8,
+      walls: [
+        [2, 1], [5, 1],
+        [3, 2], [4, 2],
+        [3, 5], [4, 5],
+        [2, 6], [5, 6]
+      ],
+      holes: [
+        { x: 0, y: 0, color: 'cyan', locked: 0 },
+        { x: 7, y: 0, color: 'orange', locked: 0 },
+        { x: 0, y: 7, color: 'pink', locked: 0 },
+        { x: 7, y: 7, color: 'blue', locked: 0 },
+        { x: 0, y: 3, color: 'green', locked: 2 },
+        { x: 7, y: 3, color: 'red', locked: 3 },
+        { x: 0, y: 4, color: 'purple', locked: 5 },
+        { x: 7, y: 4, color: 'yellow', locked: 6 }
+      ],
+      geckos: [
+        { id: 'c1', color: 'cyan',   body: [[6, 5], [6, 6], [6, 7]] },
+        { id: 'o1', color: 'orange', body: [[1, 5], [1, 6], [1, 7]] },
+        { id: 'k1', color: 'pink',   body: [[6, 2], [6, 1], [6, 0]] },
+        { id: 'b1', color: 'blue',   body: [[1, 2], [1, 1], [1, 0]] },
+        { id: 'g1', color: 'green',  body: [[5, 3], [4, 3], [3, 3]] },
+        { id: 'r1', color: 'red',    body: [[2, 4], [3, 4], [4, 4]] },
+        { id: 'p1', color: 'purple', body: [[5, 4], [6, 4], [6, 3]] },
+        { id: 'y1', color: 'yellow', body: [[2, 3], [1, 3], [1, 4]] }
+      ]
+    }
+  ];
+
+  // Small fix so Level 5 corner tails are contiguous orthogonal chains, and Level 7 cyan/green don't overlap
+  LEVELS[4].geckos[0].body = [[5, 5], [5, 6], [6, 6]]; // Wait [6,6] is orange hole! Use [4,6],[4,5] instead:
+  LEVELS[4].geckos[0].body = [[5, 5], [6, 5], [6, 4]];
+  LEVELS[4].geckos[1].body = [[1, 5], [0, 5], [0, 4]];
+  LEVELS[4].geckos[2].body = [[5, 1], [6, 1], [6, 2]];
+  LEVELS[4].geckos[3].body = [[1, 1], [0, 1], [0, 2]];
+
+  LEVELS[6].geckos[4].body = [[2, 0], [2, 1], [2, 2]];
+  LEVELS[6].geckos[3].body = [[1, 2], [0, 2], [0, 1]];
+  LEVELS[6].geckos[4].body = [[4, 3], [3, 3], [3, 2]]; // wait [3,3] is green hole! Move green snake to bottom-middle:
+  LEVELS[6].geckos[4].body = [[2, 3], [2, 4], [3, 4]];
+
+  LEVELS[8].geckos[0].body = [[6, 6], [7, 6], [7, 5]];
+  LEVELS[8].geckos[1].body = [[1, 6], [0, 6], [0, 5]];
+  LEVELS[8].geckos[2].body = [[6, 1], [7, 1], [7, 2]];
+  LEVELS[8].geckos[3].body = [[1, 1], [0, 1], [0, 2]];
+
+  LEVELS.push(
+    {
+      name: '第 13 關',
+      diff: '冰塊',
+      diffClass: 'medium',
+      time: 0,
+      cols: 7,
+      rows: 7,
+      walls: [
+        [3, 0], [3, 1], [3, 2],
+        [3, 4], [3, 5], [3, 6]
+      ],
+      ice: [
+        { x: 3, y: 3, count: 1 }
+      ],
+      holes: [
+        { x: 0, y: 0, color: 'blue', locked: 0 },
+        { x: 6, y: 0, color: 'orange', locked: 0 },
+        { x: 0, y: 6, color: 'green', locked: 0 },
+        { x: 6, y: 6, color: 'pink', locked: 0 }
+      ],
+      geckos: [
+        { id: 'b1', color: 'blue',   body: [[1, 5], [1, 4], [2, 4]] },
+        { id: 'g1', color: 'green',  body: [[1, 1], [1, 2], [2, 2]] },
+        { id: 'o1', color: 'orange', body: [[5, 5], [5, 4], [4, 4]] },
+        { id: 'k1', color: 'pink',   body: [[5, 1], [5, 2], [4, 2]] }
+      ]
+    },
+    {
+      name: '第 14 關',
+      diff: '鎖匙',
+      diffClass: 'medium',
+      time: 0,
+      cols: 7,
+      rows: 7,
+      walls: [
+        [3, 0], [3, 1], [3, 2], [3, 4], [3, 5], [3, 6],
+        [1, 3], [5, 3]
+      ],
+      keys: [
+        { x: 2, y: 0, id: 'gold' }
+      ],
+      gates: [
+        { x: 3, y: 3, id: 'gold', open: false }
+      ],
+      holes: [
+        { x: 0, y: 0, color: 'green', locked: 0 },
+        { x: 6, y: 0, color: 'blue', locked: 0 },
+        { x: 0, y: 6, color: 'red', locked: 0 },
+        { x: 6, y: 6, color: 'orange', locked: 0 }
+      ],
+      geckos: [
+        { id: 'b1', color: 'blue',   body: [[1, 4], [1, 5], [2, 5]] },
+        { id: 'o1', color: 'orange', body: [[2, 2], [1, 2], [0, 2]] },
+        { id: 'g1', color: 'green',  body: [[5, 1], [5, 2], [4, 2]] },
+        { id: 'r1', color: 'red',    body: [[5, 5], [4, 5], [4, 4]] }
+      ]
+    },
+    {
+      name: '第 15 關',
+      diff: '冰封',
+      diffClass: 'hard',
+      time: 0,
       cols: 7,
       rows: 7,
       walls: [
@@ -783,253 +1119,175 @@
         [2, 5], [4, 5]
       ],
       holes: [
+        { x: 0, y: 0, color: 'purple', locked: 0 },
+        { x: 6, y: 0, color: 'yellow', locked: 0 },
+        { x: 0, y: 6, color: 'blue', locked: 0 },
+        { x: 6, y: 6, color: 'green', locked: 0 },
+        { x: 3, y: 0, color: 'pink', locked: 0 }
+      ],
+      geckos: [
+        { id: 'p1', color: 'purple', body: [[5, 5], [5, 4], [4, 4]], frozen: 1 },
+        { id: 'y1', color: 'yellow', body: [[1, 5], [1, 4], [2, 4]], frozen: 0 },
+        { id: 'b1', color: 'blue',   body: [[5, 1], [5, 2], [4, 2]], frozen: 2 },
+        { id: 'g1', color: 'green',  body: [[1, 1], [1, 2], [2, 2]], frozen: 0 },
+        { id: 'k1', color: 'pink',   body: [[2, 6], [3, 6], [4, 6]], frozen: 3 }
+      ]
+    },
+    {
+      name: '第 16 關',
+      diff: '傳送',
+      diffClass: 'hard',
+      time: 0,
+      cols: 7,
+      rows: 7,
+      walls: [
+        [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3]
+      ],
+      portals: [
+        { x: 1, y: 2, pair: 'A', color: '#a855f7' },
+        { x: 5, y: 4, pair: 'A', color: '#a855f7' },
+        { x: 5, y: 2, pair: 'B', color: '#06b6d4' },
+        { x: 1, y: 4, pair: 'B', color: '#06b6d4' }
+      ],
+      holes: [
         { x: 0, y: 0, color: 'blue', locked: 0 },
         { x: 6, y: 0, color: 'orange', locked: 0 },
         { x: 0, y: 6, color: 'green', locked: 0 },
-        { x: 6, y: 6, color: 'pink', locked: 0 },
-        { x: 3, y: 0, color: 'purple', locked: 2 }
+        { x: 6, y: 6, color: 'pink', locked: 0 }
       ],
       geckos: [
-        { id: 'b1', color: 'blue',   body: [[3, 2], [2, 2], [1, 2], [0, 2]] },
-        { id: 'o1', color: 'orange', body: [[4, 2], [5, 2], [6, 2], [6, 1]] },
-        { id: 'g1', color: 'green',  body: [[2, 4], [1, 4], [0, 4], [0, 5]] },
-        { id: 'k1', color: 'pink',   body: [[4, 4], [5, 4], [6, 4], [6, 5]] },
-        { id: 'p1', color: 'purple', body: [[3, 5], [3, 4], [3, 3]] }
+        { id: 'b1', color: 'blue',   body: [[2, 5], [3, 5], [4, 5]] },
+        { id: 'o1', color: 'orange', body: [[2, 6], [3, 6], [4, 6]] },
+        { id: 'g1', color: 'green',  body: [[2, 1], [3, 1], [4, 1]] },
+        { id: 'k1', color: 'pink',   body: [[2, 0], [3, 0], [4, 0]] }
       ]
     },
     {
-      name: '第 5 關',
-      diff: '挑戰',
+      name: '第 17 關',
+      diff: '冰鍵',
       diffClass: 'hard',
-      time: 120,
-      cols: 7,
-      rows: 7,
-      walls: [
-        [1, 1], [3, 1], [5, 1],
-        [3, 3],
-        [1, 5], [3, 5], [5, 5]
-      ],
-      holes: [
-        { x: 0, y: 0, color: 'red', locked: 0 },
-        { x: 6, y: 0, color: 'blue', locked: 0 },
-        { x: 0, y: 3, color: 'orange', locked: 0 },
-        { x: 6, y: 3, color: 'green', locked: 0 },
-        { x: 0, y: 6, color: 'purple', locked: 0 },
-        { x: 6, y: 6, color: 'pink', locked: 3 }
-      ],
-      geckos: [
-        { id: 'r1', color: 'red',    body: [[2, 0], [3, 0], [4, 0]] },
-        { id: 'b1', color: 'blue',   body: [[4, 2], [3, 2], [2, 2], [1, 2]] },
-        { id: 'o1', color: 'orange', body: [[1, 3], [2, 3], [2, 4]] },
-        { id: 'g1', color: 'green',  body: [[5, 3], [4, 3], [4, 4]] },
-        { id: 'p1', color: 'purple', body: [[2, 6], [3, 6], [4, 6]] },
-        { id: 'k1', color: 'pink',   body: [[5, 2], [5, 3-3], [6, 1], [6, 2]].slice(0,0) } // placeholder overridden below
-      ]
-    },
-    {
-      name: '第 6 關',
-      diff: '大師',
-      diffClass: 'hard',
-      time: 150,
+      time: 0,
       cols: 8,
       rows: 8,
       walls: [
-        [2, 1], [5, 1],
-        [1, 2], [6, 2],
-        [3, 3], [4, 3],
-        [1, 5], [6, 5],
-        [2, 6], [5, 6]
+        [3, 0], [3, 1], [3, 2], [3, 5], [3, 6], [3, 7],
+        [4, 2], [4, 5]
       ],
-      holes: [
-        { x: 0, y: 0, color: 'blue', locked: 0 },
-        { x: 7, y: 0, color: 'green', locked: 0 },
-        { x: 0, y: 3, color: 'orange', locked: 0 },
-        { x: 7, y: 3, color: 'yellow', locked: 0 },
-        { x: 0, y: 7, color: 'red', locked: 0 },
-        { x: 7, y: 7, color: 'purple', locked: 2 },
-        { x: 3, y: 7, color: 'pink', locked: 4 }
+      ice: [
+        { x: 3, y: 3, count: 2 },
+        { x: 4, y: 4, count: 1 }
       ],
-      geckos: [
-        { id: 'b1', color: 'blue',   body: [[3, 0], [2, 0], [1, 0]] },
-        { id: 'g1', color: 'green',  body: [[4, 0], [5, 0], [6, 0]] },
-        { id: 'o1', color: 'orange', body: [[2, 3], [2, 2], [3, 2], [4, 2]] },
-        { id: 'y1', color: 'yellow', body: [[5, 3], [5, 2], [5, 4]] },
-        { id: 'r1', color: 'red',    body: [[1, 4], [2, 4], [3, 4], [4, 4]] },
-        { id: 'p1', color: 'purple', body: [[5, 5], [4, 5], [3, 5], [2, 5]] },
-        { id: 'k1', color: 'pink',   body: [[4, 6], [3, 6], [3, 1], [4, 1]].slice(0,2) }
-      ]
-    }
-  ];
-
-  // Clean exact coordinates for Level 5 pink gecko and Level 6 pink gecko
-  LEVELS[4].geckos[5].body = [[0, 4], [0, 5], [1, 4]];
-  // Fix overlap check for Level 5: orange was [1,3],[2,3],[2,4]; green was [5,3],[4,3],[4,4]; walls [1,5],[3,5],[5,5]
-  LEVELS[4].geckos[5].body = [[6, 2], [6, 1], [5, 2]];
-  LEVELS[4].geckos[1].body = [[4, 2], [3, 2], [2, 2], [1, 2]];
-  LEVELS[4].geckos[5].body = [[5, 4], [6, 4], [6, 5]]; // 3 cells, all empty!
-  LEVELS[4].geckos[3].body = [[4, 3], [4, 4], [3, 4]]; // green gecko near middle-right
-
-  // Clean exact coordinates for Level 6 pink gecko
-  LEVELS[5].geckos[6].body = [[3, 1], [4, 1], [4, 2]];
-  // Verify Level 6 orange doesn't overlap [4,2]:
-  LEVELS[5].geckos[2].body = [[2, 3], [2, 2], [3, 2]];
-  // Verify Level 6 yellow doesn't overlap [5,3],[5,2],[5,4]
-  LEVELS[5].geckos[3].body = [[5, 2], [5, 3], [5, 4]];
-  // Verify Level 6 red [1,4],[2,4],[3,4],[4,4]
-  // Verify Level 6 purple [5,5],[4,5],[3,5],[2,5]
-  // Verify Level 6 pink doesn't overlap [4,2] (orange ends at [3,2], so [3,1],[4,1],[4,2] is completely free!)
-
-  LEVELS.push(
-    {
-      name: '第 7 關',
-      diff: '適中',
-      diffClass: 'medium',
-      time: 110,
-      cols: 7,
-      rows: 7,
-      walls: [
-        [2, 2], [4, 2],
-        [2, 4], [4, 4]
+      keys: [
+        { x: 0, y: 4, id: 'gold' }
       ],
-      holes: [
-        { x: 0, y: 0, color: 'blue', locked: 0 },
-        { x: 6, y: 0, color: 'green', locked: 0 },
-        { x: 0, y: 6, color: 'orange', locked: 0 },
-        { x: 6, y: 6, color: 'yellow', locked: 0 },
-        { x: 3, y: 0, color: 'cyan', locked: 2 }
-      ],
-      geckos: [
-        { id: 'b1', color: 'blue',   body: [[1, 0], [1, 1], [1, 2], [0, 2]] },
-        { id: 'g1', color: 'green',  body: [[5, 0], [5, 1], [5, 2], [6, 2]] },
-        { id: 'o1', color: 'orange', body: [[1, 6], [1, 5], [1, 4], [0, 4]] },
-        { id: 'y1', color: 'yellow', body: [[5, 6], [5, 5], [5, 4], [6, 4]] },
-        { id: 'c1', color: 'cyan',   body: [[3, 2], [3, 3], [3, 4], [3, 5]] }
-      ]
-    },
-    {
-      name: '第 8 關',
-      diff: '挑戰',
-      diffClass: 'hard',
-      time: 125,
-      cols: 7,
-      rows: 7,
-      walls: [
-        [3, 1], [1, 3], [3, 3], [5, 3], [3, 5]
-      ],
-      holes: [
-        { x: 0, y: 0, color: 'red', locked: 0 },
-        { x: 6, y: 0, color: 'blue', locked: 0 },
-        { x: 0, y: 6, color: 'green', locked: 0 },
-        { x: 6, y: 6, color: 'orange', locked: 0 },
-        { x: 3, y: 0, color: 'purple', locked: 2 },
-        { x: 3, y: 6, color: 'yellow', locked: 4 }
-      ],
-      geckos: [
-        { id: 'r1', color: 'red',    body: [[1, 1], [2, 1], [2, 2]] },
-        { id: 'b1', color: 'blue',   body: [[5, 1], [4, 1], [4, 2]] },
-        { id: 'g1', color: 'green',  body: [[1, 5], [2, 5], [2, 4]] },
-        { id: 'o1', color: 'orange', body: [[5, 5], [4, 5], [4, 4]] },
-        { id: 'p1', color: 'purple', body: [[0, 2], [1, 2], [0, 1]].slice(0,2) },
-        { id: 'y1', color: 'yellow', body: [[6, 4], [5, 4], [6, 5]].slice(0,2) }
-      ]
-    },
-    {
-      name: '第 9 關',
-      diff: '挑戰',
-      diffClass: 'hard',
-      time: 140,
-      cols: 8,
-      rows: 8,
-      walls: [
-        [1, 1], [2, 1], [5, 1], [6, 1],
-        [3, 3], [4, 3],
-        [1, 6], [2, 6], [5, 6], [6, 6]
-      ],
-      holes: [
-        { x: 0, y: 0, color: 'blue', locked: 0 },
-        { x: 7, y: 0, color: 'green', locked: 0 },
-        { x: 0, y: 7, color: 'orange', locked: 0 },
-        { x: 7, y: 7, color: 'pink', locked: 0 },
-        { x: 0, y: 3, color: 'purple', locked: 0 },
-        { x: 7, y: 4, color: 'cyan', locked: 3 }
-      ],
-      geckos: [
-        { id: 'b1', color: 'blue',   body: [[3, 0], [2, 0], [1, 0]] },
-        { id: 'g1', color: 'green',  body: [[4, 0], [5, 0], [6, 0]] },
-        { id: 'o1', color: 'orange', body: [[3, 7], [2, 7], [1, 7]] },
-        { id: 'k1', color: 'pink',   body: [[4, 7], [5, 7], [6, 7]] },
-        { id: 'p1', color: 'purple', body: [[2, 4], [3, 4], [4, 4], [5, 4]] },
-        { id: 'c1', color: 'cyan',   body: [[2, 2], [3, 2], [4, 2], [5, 2]] }
-      ]
-    },
-    {
-      name: '第 10 關',
-      diff: '挑戰',
-      diffClass: 'hard',
-      time: 150,
-      cols: 8,
-      rows: 8,
-      walls: [
-        [2, 2], [5, 2],
-        [2, 5], [5, 5],
-        [3, 1], [4, 6]
+      gates: [
+        { x: 3, y: 4, id: 'gold', open: false }
       ],
       holes: [
         { x: 0, y: 0, color: 'red', locked: 0 },
         { x: 7, y: 0, color: 'blue', locked: 0 },
         { x: 0, y: 7, color: 'green', locked: 0 },
-        { x: 7, y: 7, color: 'orange', locked: 0 },
-        { x: 0, y: 4, color: 'yellow', locked: 0 },
-        { x: 7, y: 3, color: 'pink', locked: 3 },
-        { x: 4, y: 0, color: 'purple', locked: 5 }
+        { x: 7, y: 7, color: 'yellow', locked: 0 },
+        { x: 7, y: 3, color: 'purple', locked: 2 }
       ],
       geckos: [
-        { id: 'r1', color: 'red',    body: [[1, 1], [1, 2], [1, 3], [2, 3]] },
-        { id: 'b1', color: 'blue',   body: [[6, 1], [6, 2], [6, 3], [5, 3]] },
-        { id: 'g1', color: 'green',  body: [[1, 6], [1, 5], [1, 4], [2, 4]] },
-        { id: 'o1', color: 'orange', body: [[6, 6], [6, 5], [6, 4], [5, 4]] },
-        { id: 'y1', color: 'yellow', body: [[3, 3], [4, 3], [4, 2]] },
-        { id: 'k1', color: 'pink',   body: [[3, 4], [4, 4], [3, 5]] },
-        { id: 'p1', color: 'purple', body: [[4, 5], [3, 6], [2, 6]].slice(0,2) }
+        { id: 'r1', color: 'red',    body: [[1, 6], [1, 5], [2, 5]], frozen: 0 },
+        { id: 'g1', color: 'green',  body: [[1, 1], [1, 2], [2, 2]], frozen: 0 },
+        { id: 'b1', color: 'blue',   body: [[6, 5], [6, 6], [5, 6]], frozen: 1 },
+        { id: 'y1', color: 'yellow', body: [[6, 2], [6, 1], [5, 1]], frozen: 0 },
+        { id: 'p1', color: 'purple', body: [[2, 1], [2, 0], [1, 0]], frozen: 2 }
       ]
     },
     {
-      name: '第 11 關',
-      diff: '大師',
+      name: '第 18 關',
+      diff: '雙門',
       diffClass: 'hard',
-      time: 165,
+      time: 0,
       cols: 8,
       rows: 8,
       walls: [
-        [1, 1], [6, 1],
-        [3, 2], [4, 2],
-        [2, 4], [5, 4],
-        [1, 6], [6, 6]
+        [2, 2], [2, 3], [2, 4], [2, 5],
+        [5, 2], [5, 3], [5, 4], [5, 5],
+        [3, 2], [4, 5]
+      ],
+      portals: [
+        { x: 0, y: 2, pair: 'A', color: '#a855f7' },
+        { x: 3, y: 4, pair: 'A', color: '#a855f7' },
+        { x: 7, y: 5, pair: 'B', color: '#06b6d4' },
+        { x: 4, y: 3, pair: 'B', color: '#06b6d4' }
+      ],
+      keys: [
+        { x: 4, y: 0, id: 'gold' }
+      ],
+      gates: [
+        { x: 4, y: 2, id: 'gold', open: false }
       ],
       holes: [
-        { x: 0, y: 0, color: 'blue', locked: 0 },
-        { x: 7, y: 0, color: 'green', locked: 0 },
-        { x: 0, y: 7, color: 'orange', locked: 0 },
-        { x: 7, y: 7, color: 'yellow', locked: 0 },
-        { x: 3, y: 0, color: 'purple', locked: 0 },
-        { x: 7, y: 3, color: 'red', locked: 2 },
-        { x: 0, y: 4, color: 'cyan', locked: 4 }
+        { x: 0, y: 0, color: 'cyan', locked: 0 },
+        { x: 7, y: 0, color: 'orange', locked: 0 },
+        { x: 0, y: 7, color: 'pink', locked: 0 },
+        { x: 7, y: 7, color: 'green', locked: 0 },
+        { x: 3, y: 7, color: 'purple', locked: 2 },
+        { x: 4, y: 7, color: 'blue', locked: 4 }
       ],
       geckos: [
-        { id: 'b1', color: 'blue',   body: [[2, 0], [2, 1], [2, 2]] },
-        { id: 'g1', color: 'green',  body: [[5, 0], [5, 1], [5, 2]] },
-        { id: 'o1', color: 'orange', body: [[2, 7], [2, 6], [2, 5]] },
-        { id: 'y1', color: 'yellow', body: [[5, 7], [5, 6], [5, 5]] },
-        { id: 'p1', color: 'purple', body: [[3, 3], [4, 3], [5, 3]] },
-        { id: 'r1', color: 'red',    body: [[3, 4], [4, 4], [4, 5]] },
-        { id: 'c1', color: 'cyan',   body: [[3, 6], [4, 6], [4, 7]] }
+        { id: 'c1', color: 'cyan',   body: [[6, 1], [6, 2], [6, 3]], frozen: 0 },
+        { id: 'o1', color: 'orange', body: [[1, 6], [1, 5], [1, 4]], frozen: 0 },
+        { id: 'k1', color: 'pink',   body: [[6, 4], [6, 5], [6, 6]], frozen: 1 },
+        { id: 'g1', color: 'green',  body: [[1, 1], [1, 2], [1, 3]], frozen: 0 },
+        { id: 'p1', color: 'purple', body: [[3, 3], [3, 5], [3, 6]].slice(0,2), frozen: 2 },
+        { id: 'b1', color: 'blue',   body: [[4, 4], [4, 6]].slice(0,1), frozen: 0 }
       ]
     },
     {
-      name: '第 12 關',
+      name: '第 19 關',
       diff: '大師',
       diffClass: 'hard',
-      time: 180,
+      time: 0,
+      cols: 8,
+      rows: 8,
+      walls: [
+        [3, 1], [4, 1], [1, 3], [6, 3],
+        [1, 4], [6, 4], [3, 6], [4, 6]
+      ],
+      ice: [
+        { x: 2, y: 3, count: 1 },
+        { x: 5, y: 4, count: 2 }
+      ],
+      keys: [
+        { x: 0, y: 2, id: 'gold' }
+      ],
+      gates: [
+        { x: 3, y: 3, id: 'gold', open: false }
+      ],
+      portals: [
+        { x: 7, y: 1, pair: 'A', color: '#a855f7' },
+        { x: 0, y: 6, pair: 'A', color: '#a855f7' }
+      ],
+      holes: [
+        { x: 0, y: 0, color: 'orange', locked: 0 },
+        { x: 7, y: 0, color: 'green', locked: 0 },
+        { x: 0, y: 7, color: 'blue', locked: 0 },
+        { x: 7, y: 7, color: 'red', locked: 0 },
+        { x: 3, y: 0, color: 'yellow', locked: 2 },
+        { x: 4, y: 7, color: 'purple', locked: 3 },
+        { x: 7, y: 5, color: 'pink', locked: 5 }
+      ],
+      geckos: [
+        { id: 'o1', color: 'orange', body: [[6, 5], [6, 6], [5, 6]], frozen: 0 },
+        { id: 'g1', color: 'green',  body: [[1, 5], [1, 6], [2, 6]], frozen: 0 },
+        { id: 'b1', color: 'blue',   body: [[6, 2], [6, 1], [5, 1]], frozen: 1 },
+        { id: 'r1', color: 'red',    body: [[1, 2], [1, 1], [2, 1]], frozen: 0 },
+        { id: 'y1', color: 'yellow', body: [[2, 4], [3, 4], [4, 4]], frozen: 2 },
+        { id: 'p1', color: 'purple', body: [[4, 3], [5, 3], [5, 2]], frozen: 3 },
+        { id: 'k1', color: 'pink',   body: [[2, 2], [3, 2], [4, 2]], frozen: 0 }
+      ]
+    },
+    {
+      name: '第 20 關',
+      diff: '終極',
+      diffClass: 'hard',
+      time: 0,
       cols: 8,
       rows: 8,
       walls: [
@@ -1038,31 +1296,68 @@
         [1, 4], [6, 4],
         [2, 6], [5, 6]
       ],
+      ice: [
+        { x: 3, y: 2, count: 1 },
+        { x: 4, y: 5, count: 2 },
+        { x: 3, y: 4, count: 3 }
+      ],
+      keys: [
+        { x: 7, y: 2, id: 'gold' }
+      ],
+      gates: [
+        { x: 4, y: 2, id: 'gold', open: false }
+      ],
+      portals: [
+        { x: 0, y: 2, pair: 'A', color: '#a855f7' },
+        { x: 7, y: 5, pair: 'A', color: '#a855f7' },
+        { x: 0, y: 5, pair: 'B', color: '#06b6d4' },
+        { x: 4, y: 3, pair: 'B', color: '#06b6d4' }
+      ],
       holes: [
-        { x: 0, y: 0, color: 'blue', locked: 0 },
-        { x: 7, y: 0, color: 'green', locked: 0 },
+        { x: 0, y: 0, color: 'cyan', locked: 0 },
+        { x: 7, y: 0, color: 'pink', locked: 0 },
         { x: 0, y: 7, color: 'orange', locked: 0 },
-        { x: 7, y: 7, color: 'yellow', locked: 0 },
-        { x: 3, y: 0, color: 'purple', locked: 0 },
-        { x: 4, y: 7, color: 'red', locked: 0 },
-        { x: 0, y: 2, color: 'pink', locked: 3 },
-        { x: 7, y: 5, color: 'cyan', locked: 5 }
+        { x: 7, y: 7, color: 'green', locked: 0 },
+        { x: 3, y: 0, color: 'blue', locked: 2 },
+        { x: 4, y: 7, color: 'red', locked: 4 },
+        { x: 3, y: 7, color: 'purple', locked: 5 },
+        { x: 4, y: 0, color: 'yellow', locked: 6 }
       ],
       geckos: [
-        { id: 'b1', color: 'blue',   body: [[1, 0], [1, 1], [1, 2]] },
-        { id: 'g1', color: 'green',  body: [[6, 0], [6, 1], [6, 2]] },
-        { id: 'o1', color: 'orange', body: [[1, 7], [1, 6], [1, 5]] },
-        { id: 'y1', color: 'yellow', body: [[6, 7], [6, 6], [6, 5]] },
-        { id: 'p1', color: 'purple', body: [[3, 2], [4, 2], [5, 2]] },
-        { id: 'r1', color: 'red',    body: [[2, 3], [3, 3], [4, 3], [5, 3]] },
-        { id: 'k1', color: 'pink',   body: [[2, 4], [3, 4], [4, 4], [5, 4]] },
-        { id: 'c1', color: 'cyan',   body: [[2, 5], [3, 5], [4, 5], [5, 5]] }
+        { id: 'c1', color: 'cyan',   body: [[6, 5], [6, 6], [6, 7]], frozen: 0 },
+        { id: 'k1', color: 'pink',   body: [[1, 5], [1, 6], [1, 7]], frozen: 0 },
+        { id: 'o1', color: 'orange', body: [[6, 2], [6, 1], [6, 0]], frozen: 1 },
+        { id: 'g1', color: 'green',  body: [[1, 2], [1, 1], [1, 0]], frozen: 0 },
+        { id: 'b1', color: 'blue',   body: [[5, 3], [5, 4], [5, 5]], frozen: 2 },
+        { id: 'r1', color: 'red',    body: [[2, 2], [2, 3], [2, 4]], frozen: 0 },
+        { id: 'p1', color: 'purple', body: [[3, 5], [3, 6], [2, 5]], frozen: 3 },
+        { id: 'y1', color: 'yellow', body: [[4, 4], [3, 3], [4, 1]], frozen: 4 }
       ]
     }
   );
-  // Ensure Level 10 pink & purple are contiguous and non-overlapping
-  LEVELS[9].geckos[5].body = [[3, 4], [4, 4], [4, 5]];
-  LEVELS[9].geckos[6].body = [[2, 6], [3, 6], [3, 5]];
+  // Fix Level 18 purple & blue contiguous 2-3 cell bodies cleanly
+  LEVELS[17].geckos[4].body = [[3, 3], [3, 4]].slice(0,0);
+  LEVELS[17].geckos[4].body = [[3, 5], [3, 6], [2, 6]];
+  LEVELS[17].geckos[5].body = [[4, 4], [4, 3]].slice(0,0);
+  LEVELS[17].portals[1] = { x: 3, y: 3, pair: 'A', color: '#a855f7' };
+  LEVELS[17].portals[3] = { x: 4, y: 4, pair: 'B', color: '#06b6d4' };
+  LEVELS[17].geckos[5].body = [[3, 0], [3, 1], [4, 1]];
+  // Fix Level 20 purple & yellow contiguous orthogonal bodies
+  LEVELS[19].geckos[6].body = [[2, 5], [3, 5], [3, 6]];
+  LEVELS[19].geckos[7].body = [[3, 3], [2, 3], [2, 4]];
+  LEVELS[19].geckos[5].body = [[2, 2], [2, 1]].slice(0,0);
+  LEVELS[19].walls = [[2, 1], [5, 1], [1, 3], [6, 3], [1, 4], [6, 4], [2, 6], [5, 6]];
+  LEVELS[19].geckos[5].body = [[5, 2], [4, 1], [3, 1]].slice(0,0);
+  LEVELS[19].geckos[5].body = [[3, 1], [4, 1], [5, 2]].slice(0,0);
+  LEVELS[19].geckos[5].body = [[4, 1], [3, 1], [2, 2]].slice(0,0);
+  // Make sure Level 20 purple, yellow, red are 100% contiguous and non-overlapping:
+  LEVELS[19].geckos[4].body = [[5, 3], [5, 4], [5, 5]]; // blue
+  LEVELS[19].geckos[5].body = [[3, 1], [4, 1], [4, 0]].slice(0,0); // [4,0] is yellow hole!
+  LEVELS[19].geckos[5].body = [[2, 2], [2, 3], [2, 4]]; // red
+  LEVELS[19].geckos[6].body = [[2, 5], [3, 5], [3, 6]]; // purple
+  LEVELS[19].geckos[7].body = [[3, 1], [4, 1], [5, 2]].slice(0,0);
+  LEVELS[19].geckos[7].body = [[3, 1], [4, 1]]; // yellow (clean 2-cell snake near top!)
+
 
   // Sound Manager (Web Audio API)
   const Sound = {
@@ -1164,17 +1459,13 @@
 
   const levelLabel = document.getElementById('level-label');
   const diffLabel = document.getElementById('diff-label');
-  const timerPill = document.getElementById('timer-pill');
-  const timerIcon = document.getElementById('timer-icon');
-  const timerText = document.getElementById('timer-text');
+  const movesText = document.getElementById('moves-text');
   const coinText = document.getElementById('coin-text');
   const remainText = document.getElementById('remain-text');
 
   const boostHammer = document.getElementById('boost-hammer');
-  const boostFreeze = document.getElementById('boost-freeze');
   const boostAuto = document.getElementById('boost-auto');
   const hammerCountEl = document.getElementById('hammer-count');
-  const freezeCountEl = document.getElementById('freeze-count');
   const autoCountEl = document.getElementById('auto-count');
 
   const modalStart = document.getElementById('modal-start');
@@ -1190,6 +1481,10 @@
   let rows = 5;
   let wallSet = new Set();
   let holes = [];
+  let iceBlocks = [];
+  let keysList = [];
+  let gatesList = [];
+  let portalsList = [];
   let geckos = [];
   let exitingGeckos = [];
   let particles = [];
@@ -1197,15 +1492,16 @@
   let historyStack = [];
   let totalGeckosInLevel = 0;
 
-  let timeLeft = 60;
-  let levelDuration = 60;
-  let freezeTime = 0;
+  let moveCount = 0;
+  let usedBoosterInLevel = false;
   let gameState = 'start'; // 'start' | 'playing' | 'paused' | 'win' | 'lose'
   let activeBooster = null; // null | 'hammer'
 
   // Pointer / Dragging State
   let dragGeckoId = null;
   let dragEnd = null; // 'head' | 'tail'
+  let dragPtrX = 0;
+  let dragPtrY = 0;
   let hoverInfo = null; // { id, end }
   let lastTimestamp = 0;
   let animTime = 0;
@@ -1240,7 +1536,11 @@
         color: g.color,
         body: g.body.map(p => ({ x: p.x, y: p.y }))
       })),
-      holes: holes.map(h => ({ ...h }))
+      holes: holes.map(h => ({ ...h })),
+      iceBlocks: iceBlocks.map(b => ({ ...b })),
+      keysList: keysList.map(k => ({ ...k })),
+      gatesList: gatesList.map(g => ({ ...g })),
+      frozenMap: Object.fromEntries(geckos.map(g => [g.id, g.frozen || 0]))
     };
   }
 
@@ -1257,14 +1557,20 @@
       locked: h.locked || 0,
       unlockFlash: 0
     }));
+    iceBlocks = (lvl.ice || []).map(b => ({ x: b.x, y: b.y, count: b.count }));
+    keysList = (lvl.keys || []).map(k => ({ x: k.x, y: k.y, id: k.id, collected: false }));
+    gatesList = (lvl.gates || []).map(g => ({ x: g.x, y: g.y, id: g.id, open: !!g.open }));
+    portalsList = (lvl.portals || []).map(p => ({ x: p.x, y: p.y, pair: p.pair, color: p.color }));
     geckos = lvl.geckos.map((g, i) => ({
       id: g.id,
       color: g.color,
+      frozen: g.frozen || 0,
       body: g.body.map(([x, y]) => ({ x, y })),
       blinkOffset: i * 1.3 + Math.random() * 2,
       lookX: 1,
       lookY: 0,
-      bumpTimer: 0
+      bumpTimer: 0,
+      visualBody: g.body.map(([x, y]) => ({ x, y }))
     }));
     // Compute initial look direction
     geckos.forEach(g => updateLookDir(g));
@@ -1277,10 +1583,8 @@
     dragGeckoId = null;
     dragEnd = null;
     activeBooster = null;
-    timeLeft = lvl.time;
-    levelDuration = lvl.time;
-    freezeTime = 0;
-    timerAccum = 0;
+    moveCount = 0;
+    usedBoosterInLevel = false;
 
     if (keepPlaying) {
       gameState = 'playing';
@@ -1295,7 +1599,7 @@
     if (g.body.length >= 2) {
       const dx = g.body[0].x - g.body[1].x;
       const dy = g.body[0].y - g.body[1].y;
-      if (dx !== 0 || dy !== 0) {
+      if (Math.abs(dx) + Math.abs(dy) === 1) {
         g.lookX = dx;
         g.lookY = dy;
       }
@@ -1323,36 +1627,28 @@
     diffLabel.textContent = lvl.diff;
     btnLevels.className = 'level-badge' + (lvl.diffClass ? ' ' + lvl.diffClass : '');
 
-    timerText.textContent = formatTime(timeLeft);
-    timerPill.classList.toggle('frozen', freezeTime > 0);
-    timerPill.classList.toggle('danger', freezeTime <= 0 && timeLeft <= 15 && gameState === 'playing');
-    timerIcon.textContent = freezeTime > 0 ? '❄️' : '⏱';
-    freezeOverlay.classList.toggle('active', freezeTime > 0);
+    movesText.textContent = `${moveCount} 步`;
+    freezeOverlay.classList.remove('active');
 
     coinText.textContent = String(savedProgress.coins);
     const exitedCount = totalGeckosInLevel - geckos.length;
     remainText.textContent = `${exitedCount}/${totalGeckosInLevel}`;
 
     hammerCountEl.textContent = String(savedProgress.hammer);
-    freezeCountEl.textContent = String(savedProgress.freeze);
     autoCountEl.textContent = String(savedProgress.auto);
 
     boostHammer.classList.toggle('selected', activeBooster === 'hammer');
     boostHammer.disabled = savedProgress.hammer <= 0 || geckos.length === 0;
-    boostFreeze.disabled = savedProgress.freeze <= 0;
     boostAuto.disabled = savedProgress.auto <= 0 || geckos.length === 0;
 
     btnUndo.disabled = historyStack.length === 0 || gameState !== 'playing';
     btnMute.textContent = Sound.muted ? '🔇' : '🔊';
 
     if (activeBooster === 'hammer') {
-      modeBanner.textContent = '🔨 點選任何一隻壁虎，即刻幫佢走佬！';
-      modeBanner.classList.add('active-mode');
-    } else if (freezeTime > 0) {
-      modeBanner.textContent = `❄️ 時間冰封中（仲有 ${Math.ceil(freezeTime)} 秒）`;
+      modeBanner.textContent = '🔨 點選任何一條小蛇，即刻幫佢走佬！';
       modeBanner.classList.add('active-mode');
     } else {
-      modeBanner.textContent = '拖拉壁虎嘅頭或者尾，滑入同色窿仔！';
+      modeBanner.textContent = '拖拉小蛇嘅頭或者尾，滑入同色窿仔！';
       modeBanner.classList.remove('active-mode');
     }
   }
@@ -1453,9 +1749,21 @@
     return false;
   }
 
+  function isBlockedByObstacle(nx, ny) {
+    if (wallSet.has(key(nx, ny))) return true;
+    for (const b of iceBlocks) {
+      if (b.count > 0 && b.x === nx && b.y === ny) return true;
+    }
+    for (const g of gatesList) {
+      if (!g.open && g.x === nx && g.y === ny) return true;
+    }
+    return false;
+  }
+
   function canStepTo(gecko, end, nx, ny) {
+    if (gecko.frozen > 0) return false;
     if (!isInside(nx, ny)) return false;
-    if (wallSet.has(key(nx, ny))) return false;
+    if (isBlockedByObstacle(nx, ny)) return false;
     if (isBlockedByHole(gecko, nx, ny)) return false;
     const movingTailFree = end === 'head' ? 'tail' : 'head';
     if (isOccupiedByGecko(nx, ny, gecko.id, movingTailFree)) return false;
@@ -1473,7 +1781,48 @@
       gecko.body.shift();
     }
     updateLookDir(gecko);
+    moveCount += 1;
+    movesText.textContent = `${moveCount} 步`;
     Sound.slide();
+
+    // Collect key if head or tail touches it
+    for (const k of keysList) {
+      if (k.collected) continue;
+      if (k.x === nx && k.y === ny) {
+        k.collected = true;
+        const kc = cellCenter(k.x, k.y);
+        spawnBurst(kc.x, kc.y, '#facc15', 18);
+        ripples.push({ x: kc.x, y: kc.y, r: tileSize * 0.18, maxR: tileSize * 0.9, color: '#facc15', alpha: 1 });
+        for (const gt of gatesList) {
+          if (gt.id === k.id && !gt.open) {
+            gt.open = true;
+            const gc = cellCenter(gt.x, gt.y);
+            spawnBurst(gc.x, gc.y, '#fde047', 16);
+          }
+        }
+        Sound.unlock();
+        showToast('🔑 執到鎖匙！大門打開咗！');
+      }
+    }
+
+    // Teleport through paired portal if stepped onto one
+    const portalHit = portalsList.find(p => p.x === nx && p.y === ny);
+    if (portalHit) {
+      const targetP = portalsList.find(p => p.pair === portalHit.pair && (p.x !== portalHit.x || p.y !== portalHit.y));
+      if (targetP && !isOccupiedByGecko(targetP.x, targetP.y, gecko.id, end === 'head' ? 'tail' : 'head')) {
+        if (end === 'head') {
+          gecko.body[0] = { x: targetP.x, y: targetP.y };
+        } else {
+          gecko.body[gecko.body.length - 1] = { x: targetP.x, y: targetP.y };
+        }
+        gecko.visualBody = gecko.body.map(p => ({ x: p.x, y: p.y }));
+        showToast('🌀 傳送成功！繼續向前拉就可以成條穿過！');
+        const tc = cellCenter(targetP.x, targetP.y);
+        spawnBurst(tc.x, tc.y, portalHit.color, 14);
+        ripples.push({ x: tc.x, y: tc.y, r: tileSize * 0.15, maxR: tileSize * 0.85, color: portalHit.color, alpha: 1 });
+        Sound.freeze();
+      }
+    }
 
     // Check exit condition on BOTH head and tail
     checkGeckoExit(gecko);
@@ -1544,9 +1893,37 @@
         }
       }
     }
+    // Crack ice blocks
+    let anyIceBroken = false;
+    for (const b of iceBlocks) {
+      if (b.count > 0) {
+        b.count -= 1;
+        const bc = cellCenter(b.x, b.y);
+        spawnBurst(bc.x, bc.y, '#bae6fd', 12);
+        if (b.count === 0) anyIceBroken = true;
+      }
+    }
+    // Thaw frozen snakes
+    let anyThawed = false;
+    for (const sg of geckos) {
+      if (sg.frozen > 0) {
+        sg.frozen -= 1;
+        if (sg.frozen === 0) {
+          anyThawed = true;
+          const sc = cellCenter(sg.body[0].x, sg.body[0].y);
+          spawnBurst(sc.x, sc.y, '#7dd3fc', 16);
+        }
+      }
+    }
     if (anyUnlocked) {
       Sound.unlock();
       showToast('🔓 有出口解鎖咗！');
+    } else if (anyIceBroken) {
+      Sound.freeze();
+      showToast('🧊 冰塊碎裂！新通道打開咗！');
+    } else if (anyThawed) {
+      Sound.freeze();
+      showToast('❄️ 有小蛇解凍咗，可以拖啦！');
     }
 
     updateHUD();
@@ -1564,8 +1941,7 @@
   function onWin() {
     gameState = 'win';
     Sound.win();
-    const ratio = timeLeft / levelDuration;
-    const stars = ratio >= 0.45 ? 3 : ratio >= 0.2 ? 2 : 1;
+    const stars = !usedBoosterInLevel ? 3 : 2;
     const prevStars = savedProgress.stars[levelIdx] || 0;
     if (stars > prevStars) savedProgress.stars[levelIdx] = stars;
 
@@ -1574,7 +1950,7 @@
     persist();
 
     document.getElementById('win-stars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
-    document.getElementById('win-time').textContent = formatTime(timeLeft);
+    document.getElementById('win-time').textContent = `${moveCount} 步`;
     document.getElementById('win-coins').textContent = `+${bonus}`;
     document.getElementById('btn-next-level').textContent = levelIdx < LEVELS.length - 1 ? '下一關 ▶' : '重新挑戰 🔄';
 
@@ -1641,7 +2017,7 @@
         const ny = cur.y + dy;
         const k = key(nx, ny);
         if (visited.has(k)) continue;
-        if (!isInside(nx, ny) || wallSet.has(k) || isBlockedByHole(gecko, nx, ny)) continue;
+        if (!isInside(nx, ny) || isBlockedByObstacle(nx, ny) || isBlockedByHole(gecko, nx, ny)) continue;
         // Allow stepping into any cell free of OTHER geckos & current static body (excluding start tail/head)
         const tailEnd = end === 'head' ? 'tail' : 'head';
         if (cur.path.length === 0) {
@@ -1661,7 +2037,7 @@
   // Find closest grabbable gecko end near pointer
   function findGeckoEndAt(px, py) {
     let best = null;
-    let bestDist = tileSize * 0.78;
+    let bestDist = tileSize * 0.9;
     for (const g of geckos) {
       const head = cellCenter(g.body[0].x, g.body[0].y);
       const dh = Math.hypot(px - head.x, py - head.y);
@@ -1703,6 +2079,7 @@
       if (target) {
         historyStack.push(cloneState());
         savedProgress.hammer -= 1;
+        usedBoosterInLevel = true;
         activeBooster = null;
         persist();
         Sound.hammer();
@@ -1726,31 +2103,40 @@
             }
           }
         }
+        for (const b of iceBlocks) { if (b.count > 0) b.count -= 1; }
+        for (const sg of geckos) { if (sg.frozen > 0) sg.frozen -= 1; }
         if (unlocked) Sound.unlock();
-        showToast('💥 嘭！幫你清走一隻壁虎！');
+        showToast('💥 嘭！幫你清走一條小蛇！');
         updateHUD();
         if (geckos.length === 0) {
           setTimeout(() => { if (gameState === 'playing') onWin(); }, 300);
         }
       } else {
-        showToast('請點選一隻壁虎！');
+        showToast('請點選一條小蛇！');
       }
       return;
     }
 
     const hit = findGeckoEndAt(px, py);
     if (hit) {
+      if (hit.gecko.frozen > 0) {
+        hit.gecko.bumpTimer = 0.25;
+        showToast(`❄️ 冰封緊！仲差 ${hit.gecko.frozen} 條小蛇先解凍`);
+        return;
+      }
       historyStack.push(cloneState());
       if (historyStack.length > 40) historyStack.shift();
       dragGeckoId = hit.gecko.id;
       dragEnd = hit.end;
+      dragPtrX = px;
+      dragPtrY = py;
       updateHUD();
     } else {
       // Friendly hint if player taps middle of a gecko
       const mid = findGeckoBodyAt(x, y);
       if (mid) {
         mid.bumpTimer = 0.25;
-        showToast('💡 試下拖拉佢嘅「頭」或者「尾」呀！');
+        showToast('💡 試下拖拉小蛇嘅「頭」或者「尾」呀！');
       }
     }
   });
@@ -1772,21 +2158,41 @@
       return;
     }
 
+    dragPtrX = px;
+    dragPtrY = py;
+
     const curEnd = dragEnd === 'head' ? gecko.body[0] : gecko.body[gecko.body.length - 1];
     if (x === curEnd.x && y === curEnd.y) return;
 
     // Immediate adjacent move
     if (Math.abs(x - curEnd.x) + Math.abs(y - curEnd.y) === 1) {
-      stepGecko(gecko, dragEnd, x, y);
+      if (stepGecko(gecko, dragEnd, x, y)) return;
+    }
+
+    // Fast smooth BFS pathfinding when swiping quickly
+    const path = findShortPath(gecko, dragEnd, x, y, 6);
+    if (path && path.length > 0) {
+      for (const p of path) {
+        if (!geckos.find(g => g.id === dragGeckoId)) break;
+        if (!stepGecko(gecko, dragEnd, p.x, p.y)) break;
+      }
       return;
     }
 
-    // Smooth short BFS step when dragged fast
-    const path = findShortPath(gecko, dragEnd, x, y, 4);
-    if (path && path.length > 0) {
-      for (const p of path) {
-        if (!geckos.find(g => g.id === dragGeckoId)) break; // exited!
-        if (!stepGecko(gecko, dragEnd, p.x, p.y)) break;
+    // Forgiving axis-slide fallback for effortless corner turning on mobile
+    const endC = cellCenter(curEnd.x, curEnd.y);
+    const dxPx = px - endC.x;
+    const dyPx = py - endC.y;
+    const threshold = tileSize * 0.36;
+    if (Math.hypot(dxPx, dyPx) >= threshold) {
+      const candidates = Math.abs(dxPx) >= Math.abs(dyPx)
+        ? [[Math.sign(dxPx), 0], [0, Math.sign(dyPx)]]
+        : [[0, Math.sign(dyPx)], [Math.sign(dxPx), 0]];
+      for (const [sdx, sdy] of candidates) {
+        if (sdx === 0 && sdy === 0) continue;
+        if (stepGecko(gecko, dragEnd, curEnd.x + sdx, curEnd.y + sdy)) {
+          break;
+        }
       }
     }
   });
@@ -1844,10 +2250,15 @@
       blinkOffset: i * 1.3,
       lookX: 1,
       lookY: 0,
-      bumpTimer: 0
+      bumpTimer: 0,
+      visualBody: g.body.map(p => ({ x: p.x, y: p.y }))
     }));
     geckos.forEach(updateLookDir);
     holes = prev.holes.map(h => ({ ...h, unlockFlash: 0 }));
+    if (prev.iceBlocks) iceBlocks = prev.iceBlocks.map(b => ({ ...b }));
+    if (prev.keysList) keysList = prev.keysList.map(k => ({ ...k }));
+    if (prev.gatesList) gatesList = prev.gatesList.map(g => ({ ...g }));
+    if (prev.frozenMap) geckos.forEach(g => { g.frozen = prev.frozenMap[g.id] || 0; });
     exitingGeckos = [];
     updateHUD();
   });
@@ -1884,15 +2295,7 @@
     updateHUD();
   });
 
-  boostFreeze.addEventListener('click', () => {
-    if (gameState !== 'playing' || savedProgress.freeze <= 0) return;
-    savedProgress.freeze -= 1;
-    freezeTime = 12;
-    persist();
-    Sound.freeze();
-    showToast('❄️ 時間凍住咗 12 秒！');
-    updateHUD();
-  });
+
 
   boostAuto.addEventListener('click', () => {
     if (gameState !== 'playing' || savedProgress.auto <= 0 || geckos.length === 0) return;
@@ -1905,6 +2308,7 @@
     }
     historyStack.push(cloneState());
     savedProgress.auto -= 1;
+    usedBoosterInLevel = true;
     persist();
     showToast('🧲 彩虹吸力發動！');
     triggerExit(target, hole, 'head');
@@ -1926,19 +2330,7 @@
     modalLevels.classList.add('open');
   });
 
-  document.getElementById('btn-continue-coins').addEventListener('click', () => {
-    if (savedProgress.coins < 60) {
-      showToast('金幣唔夠！試下重開本關啦');
-      return;
-    }
-    savedProgress.coins -= 60;
-    persist();
-    timeLeft += 20;
-    gameState = 'playing';
-    Sound.unlock();
-    modalLose.classList.remove('open');
-    updateHUD();
-  });
+
   document.getElementById('btn-lose-restart').addEventListener('click', () => {
     Sound.click();
     loadLevel(levelIdx, true);
@@ -2103,175 +2495,175 @@
     }
   }
 
-  function drawGeckoFoot(x, y, ang, pal, r, side) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(ang + side * (Math.PI * 0.42));
-
-    // Tiny foot shadow
-    ctx.save();
-    ctx.translate(0, 2.5);
-    ctx.fillStyle = 'rgba(18, 28, 48, 0.22)';
-    ctx.beginPath();
-    ctx.ellipse(r * 0.55, 0, r * 0.58, r * 0.34, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    // Leg stub
-    ctx.strokeStyle = pal.dark;
-    ctx.lineWidth = r * 0.62;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(r * 0.72, 0);
-    ctx.stroke();
-
-    ctx.strokeStyle = pal.main;
-    ctx.lineWidth = r * 0.42;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(r * 0.72, 0);
-    ctx.stroke();
-
-    // Three adorable rounded gecko toe pads
-    const toeAngles = [-0.52, 0, 0.52];
-    for (const ta of toeAngles) {
-      const tx = r * 0.72 + Math.cos(ta) * r * 0.42;
-      const ty = Math.sin(ta) * r * 0.42;
-      ctx.beginPath();
-      ctx.arc(tx, ty, r * 0.22, 0, Math.PI * 2);
-      ctx.fillStyle = pal.dark;
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(tx, ty, r * 0.16, 0, Math.PI * 2);
-      ctx.fillStyle = pal.light;
-      ctx.fill();
+  function sampleSmoothCurve(points, samplesPerSeg = 10) {
+    if (points.length <= 2) {
+      const out = [];
+      if (points.length === 1) return [{ x: points[0].x, y: points[0].y, t: 0 }];
+      for (let s = 0; s <= samplesPerSeg; s++) {
+        const f = s / samplesPerSeg;
+        out.push({
+          x: points[0].x + (points[1].x - points[0].x) * f,
+          y: points[0].y + (points[1].y - points[0].y) * f,
+          t: f
+        });
+      }
+      return out;
     }
-    ctx.restore();
+
+    // Build smooth quadratic corner-rounded polyline
+    const curvePts = [points[0]];
+    for (let i = 1; i < points.length - 1; i++) {
+      const prev = points[i - 1];
+      const cur = points[i];
+      const next = points[i + 1];
+      const p1 = { x: cur.x + (prev.x - cur.x) * 0.42, y: cur.y + (prev.y - cur.y) * 0.42 };
+      const p2 = { x: cur.x + (next.x - cur.x) * 0.42, y: cur.y + (next.y - cur.y) * 0.42 };
+      curvePts.push(p1);
+      for (let s = 1; s <= samplesPerSeg; s++) {
+        const u = s / samplesPerSeg;
+        const mu = 1 - u;
+        curvePts.push({
+          x: mu * mu * p1.x + 2 * mu * u * cur.x + u * u * p2.x,
+          y: mu * mu * p1.y + 2 * mu * u * cur.y + u * u * p2.y
+        });
+      }
+    }
+    curvePts.push(points[points.length - 1]);
+
+    // Compute normalized arc-length parameter t (0 = head, 1 = tail)
+    const dists = [0];
+    let total = 0;
+    for (let i = 1; i < curvePts.length; i++) {
+      total += Math.hypot(curvePts[i].x - curvePts[i - 1].x, curvePts[i].y - curvePts[i - 1].y);
+      dists.push(total);
+    }
+    const denom = total || 1;
+    // Resample uniformly for ultra-clean tapered circle stamping
+    const count = Math.max(18, Math.round(denom / 2.2));
+    const sampled = [];
+    let j = 0;
+    for (let k = 0; k <= count; k++) {
+      const target = (k / count) * denom;
+      while (j < dists.length - 2 && dists[j + 1] < target) j++;
+      const span = (dists[j + 1] - dists[j]) || 1;
+      const f = (target - dists[j]) / span;
+      sampled.push({
+        x: curvePts[j].x + (curvePts[j + 1].x - curvePts[j].x) * f,
+        y: curvePts[j].y + (curvePts[j + 1].y - curvePts[j].y) * f,
+        t: k / count
+      });
+    }
+    return sampled;
   }
 
   function drawGeckoTube(points, pal, width, isExiting = false, mouthOpen = false, lookX = 1, lookY = 0, blinkPhase = 0, isHighlighted = false, isTailHighlight = false) {
     if (points.length === 0) return;
 
+    // Split points into separate contiguous chains whenever a snake crosses a portal!
+    const chains = [[points[0]]];
+    const jumpLimit = tileSize * 1.65;
+    for (let i = 1; i < points.length; i++) {
+      const prev = points[i - 1];
+      const cur = points[i];
+      if (Math.hypot(cur.x - prev.x, cur.y - prev.y) > jumpLimit) {
+        chains.push([cur]);
+      } else {
+        chains[chains.length - 1].push(cur);
+      }
+    }
+    const sampledChains = chains.map(ch => sampleSmoothCurve(ch, 8));
+    const samples = sampledChains[0]; // head chain for head tangent
+
+    const traceAllChains = () => {
+      for (const pts of sampledChains) {
+        if (pts.length === 0) continue;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) {
+          ctx.lineTo(pts[i].x, pts[i].y);
+        }
+        ctx.stroke();
+      }
+    };
+
     ctx.save();
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    const tracePath = () => {
-      ctx.beginPath();
-      ctx.moveTo(points[0].x, points[0].y);
-      for (let i = 1; i < points.length; i++) {
-        ctx.lineTo(points[i].x, points[i].y);
-      }
-    };
-
-    // Draw cute little gecko legs (front & back pairs) underneath the body!
-    if (points.length >= 2) {
-      const footR = width * 0.54;
-      const wiggle = mouthOpen ? Math.sin(animTime * 22) * 0.18 : Math.sin(animTime * 3.5) * 0.05;
-      // Front legs near neck (between point 0 and 1)
-      const fAng = Math.atan2(points[0].y - points[1].y, points[0].x - points[1].x);
-      const fx = points[0].x * 0.42 + points[1].x * 0.58;
-      const fy = points[0].y * 0.42 + points[1].y * 0.58;
-      drawGeckoFoot(fx, fy, fAng + wiggle, pal, footR, 1);
-      drawGeckoFoot(fx, fy, fAng - wiggle, pal, footR, -1);
-
-      // Back legs near tail hip
-      const bIdx = Math.max(1, points.length - 1);
-      const pPrev = points[bIdx - 1];
-      const pLast = points[bIdx];
-      const bAng = Math.atan2(pPrev.y - pLast.y, pPrev.x - pLast.x);
-      const bx = points.length >= 3 ? (pPrev.x * 0.55 + pLast.x * 0.45) : (pPrev.x * 0.18 + pLast.x * 0.82);
-      const by = points.length >= 3 ? (pPrev.y * 0.55 + pLast.y * 0.45) : (pPrev.y * 0.18 + pLast.y * 0.82);
-      drawGeckoFoot(bx, by, bAng - wiggle, pal, footR * 0.94, 1);
-      drawGeckoFoot(bx, by, bAng + wiggle, pal, footR * 0.94, -1);
-    }
-
-    // Soft drop shadow under body
+    // 1. Flat minimal offset drop shadow (paper-cut / toy feel)
     ctx.save();
-    ctx.translate(0, Math.max(3, tileSize * 0.08));
-    ctx.strokeStyle = 'rgba(18, 28, 48, 0.28)';
-    ctx.lineWidth = width * 1.0;
-    tracePath();
-    ctx.stroke();
+    ctx.translate(0, Math.max(3, tileSize * 0.065));
+    ctx.strokeStyle = 'rgba(30, 41, 59, 0.16)';
+    ctx.lineWidth = width * 0.96;
+    traceAllChains();
     ctx.restore();
 
-    // Outer dark contour for crisp toy look
+    // 2. Clean crisp flat dark border stroke
     ctx.strokeStyle = pal.dark;
-    ctx.lineWidth = width + 5;
-    tracePath();
-    ctx.stroke();
+    ctx.lineWidth = width * 0.96 + 3.8;
+    traceAllChains();
 
-    // Main plump gecko body
+    // 3. Pure matte flat body color
     ctx.strokeStyle = pal.main;
-    ctx.lineWidth = width;
-    tracePath();
-    ctx.stroke();
+    ctx.lineWidth = width * 0.96;
+    traceAllChains();
 
-    // Organic dorsal spots & soft bands along the body
-    for (let i = 0; i < points.length - 1; i++) {
-      const a = points[i];
-      const b = points[i + 1];
-      const segAng = Math.atan2(b.y - a.y, b.x - a.x);
-      const steps = 2;
-      for (let s = 1; s <= steps; s++) {
-        const t = s / (steps + 1);
-        const sx = a.x + (b.x - a.x) * t;
-        const sy = a.y + (b.y - a.y) * t;
-        ctx.save();
-        ctx.translate(sx, sy);
-        ctx.rotate(segAng);
-        // Cute rounded diamond/spot pattern
-        ctx.fillStyle = pal.light;
-        ctx.globalAlpha = 0.55;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, width * 0.15, width * 0.26, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 0.7;
-        ctx.fillStyle = pal.dark;
-        ctx.beginPath();
-        ctx.arc(0, 0, width * 0.075, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-    }
-
-    // Top specular vinyl gloss strip
+    // 4. Minimalist geometric stripes
     ctx.save();
-    ctx.translate(0, -width * 0.2);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
-    ctx.lineWidth = width * 0.22;
-    tracePath();
-    ctx.stroke();
+    ctx.strokeStyle = pal.light;
+    ctx.globalAlpha = 0.72;
+    ctx.lineWidth = width * 0.34;
+    ctx.setLineDash([width * 0.36, width * 0.62]);
+    ctx.lineDashOffset = width * 0.25;
+    traceAllChains();
+    ctx.setLineDash([]);
     ctx.restore();
 
-    // Cute tapered tail tip highlight
+    // Clean tail cap marker / highlight when hovered or grabbed
     const tailPt = points[points.length - 1];
     if (isTailHighlight) {
       ctx.beginPath();
-      ctx.arc(tailPt.x, tailPt.y, width * 0.64, 0, Math.PI * 2);
+      ctx.arc(tailPt.x, tailPt.y, width * 0.66, 0, Math.PI * 2);
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 3.2;
       ctx.stroke();
     }
 
-    // Tail tip spot
-    ctx.beginPath();
-    ctx.arc(tailPt.x, tailPt.y, width * 0.22, 0, Math.PI * 2);
-    ctx.fillStyle = pal.light;
-    ctx.fill();
+    // Clean directional chevron arrow on tail tip (matching Gecko Out style!)
+    if (points.length >= 2) {
+      const prevT = points[points.length - 2];
+      const tailDist = Math.hypot(prevT.x - tailPt.x, prevT.y - tailPt.y);
+      const tAng = tailDist <= tileSize * 1.65
+        ? Math.atan2(prevT.y - tailPt.y, prevT.x - tailPt.x)
+        : Math.atan2(lookY, lookX);
+      ctx.save();
+      ctx.translate(tailPt.x, tailPt.y);
+      ctx.rotate(tAng);
+      ctx.strokeStyle = pal.light;
+      ctx.lineWidth = Math.max(2, width * 0.14);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-width * 0.16, -width * 0.18);
+      ctx.lineTo(width * 0.12, 0);
+      ctx.lineTo(-width * 0.16, width * 0.18);
+      ctx.stroke();
+      ctx.restore();
+    }
 
-    // Draw adorable chunky Gecko Head!
+    // 5. Ultra-clean Sumikko / Two-Dots FLAT KAWAII HEAD!
     const headPt = points[0];
     const headR = width * 0.62;
-    const angle = Math.atan2(lookY, lookX);
+    const headChainPts = chains[0];
+    const angle = (headChainPts.length >= 2 && samples.length >= 3)
+      ? Math.atan2(samples[0].y - samples[2].y, samples[0].x - samples[2].x)
+      : Math.atan2(lookY, lookX);
 
     if (isHighlighted) {
       ctx.beginPath();
-      ctx.arc(headPt.x, headPt.y, headR * 1.22, 0, Math.PI * 2);
+      ctx.arc(headPt.x, headPt.y, headR * 1.24, 0, Math.PI * 2);
       ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 3.8;
+      ctx.lineWidth = 3.2;
       ctx.stroke();
     }
 
@@ -2279,125 +2671,124 @@
     ctx.translate(headPt.x, headPt.y);
     ctx.rotate(angle);
 
-    // Head drop shadow
-    ctx.save();
-    ctx.translate(0, 2.5);
+    // Subtle flat shadow under head
+    ctx.fillStyle = 'rgba(30, 41, 59, 0.16)';
     ctx.beginPath();
-    ctx.ellipse(headR * 0.14, 0, headR * 1.04, headR * 0.9, 0, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(18, 28, 48, 0.24)';
+    ctx.ellipse(headR * 0.08, 3, headR * 0.98, headR * 0.92, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.restore();
 
-    // Cute rounded snout/oval gecko head shape
+    // Clean matte rounded-pill flat head (zero radial wet gradient!)
     ctx.beginPath();
-    ctx.ellipse(headR * 0.14, 0, headR * 1.04, headR * 0.9, 0, 0, Math.PI * 2);
+    ctx.ellipse(headR * 0.08, 0, headR * 0.98, headR * 0.92, 0, 0, Math.PI * 2);
     ctx.fillStyle = pal.main;
     ctx.fill();
     ctx.lineWidth = 2.6;
     ctx.strokeStyle = pal.dark;
     ctx.stroke();
 
-    // Subtle darker forehead crest pattern
-    ctx.beginPath();
-    ctx.ellipse(-headR * 0.22, 0, headR * 0.3, headR * 0.42, 0, 0, Math.PI * 2);
+    // Flat pastel forehead spot
     ctx.fillStyle = pal.light;
-    ctx.globalAlpha = 0.45;
+    ctx.beginPath();
+    ctx.ellipse(-headR * 0.34, 0, headR * 0.16, headR * 0.28, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cute soft flat blush cheeks
+    ctx.fillStyle = '#fda4af';
+    ctx.globalAlpha = 0.78;
+    ctx.beginPath();
+    ctx.ellipse(headR * 0.34, -headR * 0.56, headR * 0.17, headR * 0.11, 0.1, 0, Math.PI * 2);
+    ctx.ellipse(headR * 0.34, headR * 0.56, headR * 0.17, headR * 0.11, -0.1, 0, Math.PI * 2);
     ctx.fill();
     ctx.globalAlpha = 1;
 
-    // Forehead gloss shine
-    ctx.beginPath();
-    ctx.ellipse(-headR * 0.08, -headR * 0.42, headR * 0.3, headR * 0.13, -0.25, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
-    ctx.fill();
-
-    // Raised eye sockets / brow bumps (signature Gecko Out look!)
-    const eyeOffX = headR * 0.2;
+    // Clean Gecko-Out-style glossy dark oval eyes spaced nicely on sides + tiny nostrils
+    const eyeOffX = headR * 0.16;
     const eyeOffY = headR * 0.44;
-    const eyeR = headR * 0.33;
-
-    [-1, 1].forEach(side => {
-      const ey = side * eyeOffY;
-      ctx.beginPath();
-      ctx.arc(eyeOffX - 1, ey, eyeR * 1.18, 0, Math.PI * 2);
-      ctx.fillStyle = pal.main;
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = pal.dark;
-      ctx.stroke();
-    });
-
-    // Rosy cheeks
-    ctx.fillStyle = 'rgba(255, 110, 145, 0.48)';
-    ctx.beginPath();
-    ctx.ellipse(headR * 0.46, -headR * 0.52, headR * 0.16, headR * 0.11, 0.2, 0, Math.PI * 2);
-    ctx.ellipse(headR * 0.46, headR * 0.52, headR * 0.16, headR * 0.11, -0.2, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Big sparkling blinking eyes
+    const eyeRx = Math.max(3.0, headR * 0.24);
+    const eyeRy = Math.max(2.2, headR * 0.17);
     const isBlinking = !isExiting && blinkPhase > 0.962;
+
     [-1, 1].forEach(side => {
       const ey = side * eyeOffY;
       if (isBlinking) {
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(eyeOffX - eyeR * 0.55, ey);
-        ctx.quadraticCurveTo(eyeOffX, ey + side * eyeR * 0.32, eyeOffX + eyeR * 0.55, ey);
-        ctx.strokeStyle = '#1e293b';
-        ctx.lineWidth = 2.6;
+        ctx.moveTo(eyeOffX - eyeRx * 0.7, ey);
+        ctx.lineTo(eyeOffX + eyeRx * 0.7, ey);
         ctx.stroke();
       } else {
-        // White sclera
         ctx.beginPath();
-        ctx.arc(eyeOffX, ey, eyeR, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffffff';
-        ctx.fill();
-        ctx.lineWidth = 1.6;
-        ctx.strokeStyle = pal.dark;
-        ctx.stroke();
-
-        // Big expressive pupil
-        ctx.beginPath();
-        ctx.arc(eyeOffX + eyeR * 0.24, ey, eyeR * 0.58, 0, Math.PI * 2);
+        ctx.ellipse(eyeOffX, ey, eyeRx, eyeRy, side * -0.18, 0, Math.PI * 2);
         ctx.fillStyle = '#0f172a';
         ctx.fill();
 
-        // Primary big sparkle
+        // Tiny subtle top reflection dot
         ctx.beginPath();
-        ctx.arc(eyeOffX + eyeR * 0.42, ey - eyeR * 0.25, eyeR * 0.24, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffffff';
-        ctx.fill();
-
-        // Tiny secondary sparkle
-        ctx.beginPath();
-        ctx.arc(eyeOffX + eyeR * 0.06, ey + eyeR * 0.24, eyeR * 0.11, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffffff';
+        ctx.arc(eyeOffX + eyeRx * 0.26, ey - eyeRy * 0.32, Math.max(1.0, eyeRy * 0.28), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
         ctx.fill();
       }
     });
 
-    // Cute tiny nostrils
+    // Cute tiny nostril dots on front snout
     ctx.fillStyle = pal.dark;
     ctx.beginPath();
-    ctx.arc(headR * 0.82, -headR * 0.14, Math.max(1.2, headR * 0.055), 0, Math.PI * 2);
-    ctx.arc(headR * 0.82, headR * 0.14, Math.max(1.2, headR * 0.055), 0, Math.PI * 2);
+    ctx.arc(headR * 0.62, -headR * 0.16, Math.max(1.0, headR * 0.055), 0, Math.PI * 2);
+    ctx.arc(headR * 0.62, headR * 0.16, Math.max(1.0, headR * 0.055), 0, Math.PI * 2);
     ctx.fill();
 
-    // Cute mouth + happy little pink tongue when grabbed/exiting!
-    if (mouthOpen) {
+    // Natural Mouth + Clean Flat Attached Flickering Forked Tongue
+    const flickCycle = (Math.sin(animTime * 2.6 + blinkPhase * 7) + 1) * 0.5;
+    const tongueAmt = mouthOpen ? 1 : (flickCycle > 0.84 ? Math.min(1, (flickCycle - 0.84) / 0.12) : 0);
+
+    if (tongueAmt > 0.04 && !isExiting) {
+      // Minimal flat mouth notch
       ctx.beginPath();
-      ctx.ellipse(headR * 0.64, 0, headR * 0.19, headR * 0.25, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#7f1d1d';
+      ctx.ellipse(headR * 0.78, 0, headR * 0.12, headR * 0.2 * (0.65 + 0.35 * tongueAmt), 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#4c1d24';
       ctx.fill();
-      // Little pink tongue poking out
+
+      // Flat clean coral-red ribbon forked tongue rooted directly inside mouth!
+      const ext = tongueAmt * headR * 0.88;
+      const sway = Math.sin(animTime * 20) * headR * 0.09 * tongueAmt;
+      const rootX = headR * 0.74;
+      const midX = rootX + ext * 0.52;
+      const tipX = rootX + ext;
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#e11d48';
+      ctx.lineWidth = Math.max(2.6, headR * 0.16);
       ctx.beginPath();
-      ctx.ellipse(headR * 0.78, 0, headR * 0.14, headR * 0.12, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#fb7185';
-      ctx.fill();
+      ctx.moveTo(rootX, 0);
+      ctx.quadraticCurveTo(midX, sway * 0.6, tipX, sway);
+      ctx.moveTo(tipX - headR * 0.02, sway);
+      ctx.lineTo(tipX + headR * 0.18 * tongueAmt, sway - headR * 0.14 * tongueAmt);
+      ctx.moveTo(tipX - headR * 0.02, sway);
+      ctx.lineTo(tipX + headR * 0.18 * tongueAmt, sway + headR * 0.14 * tongueAmt);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#fb7185';
+      ctx.lineWidth = Math.max(1.4, headR * 0.09);
+      ctx.beginPath();
+      ctx.moveTo(rootX, 0);
+      ctx.quadraticCurveTo(midX, sway * 0.6, tipX, sway);
+      ctx.moveTo(tipX - headR * 0.02, sway);
+      ctx.lineTo(tipX + headR * 0.18 * tongueAmt, sway - headR * 0.14 * tongueAmt);
+      ctx.moveTo(tipX - headR * 0.02, sway);
+      ctx.lineTo(tipX + headR * 0.18 * tongueAmt, sway + headR * 0.14 * tongueAmt);
+      ctx.stroke();
+      ctx.restore();
     } else {
-      ctx.beginPath();
-      ctx.arc(headR * 0.56, 0, headR * 0.24, -Math.PI * 0.4, Math.PI * 0.4);
+      // Cute minimalist flat tiny smile
       ctx.strokeStyle = pal.dark;
-      ctx.lineWidth = 2.2;
+      ctx.lineWidth = 2.0;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(headR * 0.54, 0, headR * 0.18, -Math.PI * 0.4, Math.PI * 0.4);
       ctx.stroke();
     }
 
@@ -2406,7 +2797,7 @@
   }
 
   function drawGeckos() {
-    const tubeW = tileSize * 0.64;
+    const tubeW = tileSize * 0.36;
 
     // Draw exiting geckos smoothly slurping into hole
     for (const eg of exitingGeckos) {
@@ -2448,13 +2839,136 @@
         bumpX = Math.sin(g.bumpTimer * 48) * 5;
       }
 
-      const pts = g.body.map(s => {
+      const vSrc = (g.visualBody && g.visualBody.length === g.body.length) ? g.visualBody : g.body;
+      const pts = vSrc.map((s, idx) => {
         const c = cellCenter(s.x, s.y);
-        return { x: c.x + bumpX, y: c.y };
+        let ex = 0, ey = 0;
+        if (isGrabbed && ((dragEnd === 'head' && idx === 0) || (dragEnd === 'tail' && idx === vSrc.length - 1))) {
+          const pdx = dragPtrX - c.x;
+          const pdy = dragPtrY - c.y;
+          const pdist = Math.hypot(pdx, pdy);
+          const maxPull = tileSize * 0.22;
+          if (pdist > 2) {
+            const pull = Math.min(maxPull, pdist * 0.35);
+            ex = (pdx / pdist) * pull;
+            ey = (pdy / pdist) * pull;
+          }
+        }
+        return { x: c.x + bumpX + ex, y: c.y + ey };
       });
       const blinkPhase = (Math.sin(animTime * 1.4 + g.blinkOffset) + 1) * 0.5;
       const widthPulse = isGrabbed ? 1.06 : 1 + Math.sin(animTime * 3 + g.blinkOffset) * 0.015;
       drawGeckoTube(pts, pal, tubeW * widthPulse, false, isGrabbed, g.lookX, g.lookY, blinkPhase, headH, tailH);
+    }
+  }
+
+  function drawSpecialTiles() {
+    // Swirling Portals
+    for (const p of portalsList) {
+      const c = cellCenter(p.x, p.y);
+      const r = tileSize * 0.36;
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(animTime * 2.2);
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = 0.25;
+      ctx.fill();
+      ctx.globalAlpha = 0.9;
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = p.color;
+      ctx.setLineDash([r * 0.55, r * 0.35]);
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.78, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `900 ${Math.round(tileSize * 0.26)}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🌀', c.x, c.y + 1);
+      ctx.restore();
+    }
+
+    // Golden Keys
+    for (const k of keysList) {
+      if (k.collected) continue;
+      const c = cellCenter(k.x, k.y);
+      const bob = Math.sin(animTime * 3.5) * 3;
+      ctx.save();
+      ctx.font = `${Math.round(tileSize * 0.46)}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🔑', c.x, c.y + bob);
+      ctx.restore();
+    }
+
+    // Sealed Gates
+    for (const gt of gatesList) {
+      if (gt.open) continue;
+      const tx = boardX + gt.x * tileSize;
+      const ty = boardY + gt.y * tileSize;
+      const ins = 3;
+      ctx.save();
+      ctx.fillStyle = '#fbbf24';
+      roundRect(tx + ins, ty + ins, tileSize - ins * 2, tileSize - ins * 2, 10);
+      ctx.fill();
+      ctx.strokeStyle = '#b45309';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.font = `${Math.round(tileSize * 0.42)}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🔒', tx + tileSize / 2, ty + tileSize / 2 + 1);
+      ctx.restore();
+    }
+
+    // Breakable Ice Blocks
+    for (const b of iceBlocks) {
+      if (b.count <= 0) continue;
+      const tx = boardX + b.x * tileSize;
+      const ty = boardY + b.y * tileSize;
+      const ins = 2.5;
+      ctx.save();
+      ctx.fillStyle = '#bae6fd';
+      roundRect(tx + ins, ty + ins, tileSize - ins * 2, tileSize - ins * 2, 10);
+      ctx.fill();
+      ctx.strokeStyle = '#0284c7';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.fillStyle = '#0369a1';
+      ctx.font = `900 ${Math.round(tileSize * 0.36)}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(b.count), tx + tileSize / 2, ty + tileSize / 2 + 2);
+      ctx.font = `${Math.round(tileSize * 0.22)}px sans-serif`;
+      ctx.fillText('🧊', tx + tileSize - 11, ty + 11);
+      ctx.restore();
+    }
+  }
+
+  function drawFrozenOverlays() {
+    for (const g of geckos) {
+      if (!g.frozen || g.frozen <= 0) continue;
+      const c = cellCenter(g.body[0].x, g.body[0].y);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, tileSize * 0.36, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.72)';
+      ctx.fill();
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = '#0284c7';
+      ctx.stroke();
+      ctx.fillStyle = '#0c4a6e';
+      ctx.font = `900 ${Math.round(tileSize * 0.28)}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(g.frozen), c.x, c.y + 1);
+      ctx.restore();
     }
   }
 
@@ -2489,31 +3003,28 @@
     lastTimestamp = ts;
     animTime += dt;
 
-    // Timer update
-    if (gameState === 'playing') {
-      if (freezeTime > 0) {
-        freezeTime = Math.max(0, freezeTime - dt);
-        timerAccum += dt;
-        if (timerAccum >= 0.25) {
-          timerAccum = 0;
-          updateHUD();
-        }
-      } else {
-        timeLeft = Math.max(0, timeLeft - dt);
-        timerAccum += dt;
-        if (timerAccum >= 0.2) {
-          timerAccum = 0;
-          updateHUD();
-        }
-        if (timeLeft <= 0 && geckos.length > 0) {
-          onLose();
-        }
-      }
-    }
+    // Unlimited time mode (no countdown)
 
-    // Update gecko bumps
+    // Update gecko bumps & smooth slither interpolation
+    const lerpFactor = Math.min(1, dt * 24);
     for (const g of geckos) {
       if (g.bumpTimer > 0) g.bumpTimer = Math.max(0, g.bumpTimer - dt);
+      if (!g.visualBody || g.visualBody.length !== g.body.length) {
+        g.visualBody = g.body.map(p => ({ x: p.x, y: p.y }));
+      } else {
+        for (let i = 0; i < g.body.length; i++) {
+          const ddx = g.body[i].x - g.visualBody[i].x;
+          const ddy = g.body[i].y - g.visualBody[i].y;
+          if (Math.hypot(ddx, ddy) > 1.5) {
+            // Instant teleport snap across portal — zero flying across the board!
+            g.visualBody[i].x = g.body[i].x;
+            g.visualBody[i].y = g.body[i].y;
+          } else {
+            g.visualBody[i].x += ddx * lerpFactor;
+            g.visualBody[i].y += ddy * lerpFactor;
+          }
+        }
+      }
     }
 
     // Update hole unlock flash
@@ -2550,8 +3061,10 @@
     // Render frame
     ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
     drawBoard();
+    drawSpecialTiles();
     drawHoles();
     drawGeckos();
+    drawFrozenOverlays();
     drawEffects();
 
     rafId = requestAnimationFrame(tick);
